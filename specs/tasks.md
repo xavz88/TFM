@@ -323,3 +323,13 @@ Tasks are listed in dependency order. Each estimate is at most 25 minutes; split
 - [x] **T68 — Evaluate combined messages fairly in both modes (20 min)**  
   **RF:** FR-03, FR-06. **Depends on:** T66.  
   Hecho cuando: `tests/evaluate_multi_intent.py` builds the tools for the configured mode, records the searches made by `resolve`, and in fine-tuned mode does not require `search_hotel_document` for general questions (only after the rate tool), so both modes are judged by the content of the answer; the 52 evaluation cases run in both modes and the results are recorded.
+
+## 10. Fine-tuned knowledge that generalizes to new phrasings
+
+- [x] **T69 — Measure and reduce overfitting of the fine-tuned model (30 min)**  
+  **RF:** FR-06, FR-10. **Depends on:** T66, T68.  
+  Hecho cuando: `QA_validation.jsonl` holds 80 paraphrased questions about the same hotel facts (informal, with typos, reordered) that are not in `QA.jsonl`, each with a reference answer and content checks; `QA.jsonl` adds paraphrases for facts with few phrasings, names the real Google Maps pins, and words its "unknown fact" refusals differently (the pool ones confirm the pool first); the notebook trains on all of `QA.jsonl`, evaluates validation loss and factual accuracy on the paraphrases after each epoch, keeps the best checkpoint with early stopping, and applies LoRA to attention and MLP (`gate_proj`, `up_proj`, `down_proj`) with r=16 (overridable by environment variables); `tests/fixtures/general_cases.json` gives the evaluator content checks for single general questions (`--cases`); unit tests cover the dataset, the validation set and the general cases.
+
+- [x] **T70 — Balance the fine-tuning dataset by fact (30 min)**  
+  **RF:** FR-06, FR-10. **Depends on:** T69.  
+  Hecho cuando: every hotel fact in `QA.jsonl` is backed by about 12 or more differently worded examples (including direct questions about each room); 50 new varied refusals cover topics the official document does not state, so the model refers the guest to the front desk instead of inventing; the near-identical parking examples are reduced to the 25 most different questions; `QA_validation.jsonl` grows to 160 questions, with `unknown` (paraphrased trained refusal topics) and `unknown_unseen` (refusal topics absent from training) to measure invented answers; unit tests check the refusal count, the parking cap and that unseen refusal topics are not in training.

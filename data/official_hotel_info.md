@@ -73,9 +73,13 @@ Guests can request an airport shuttle wich have an extra cost of 50€
 
 It features eggs from the finca and homemade products from Mallorca.
 
+**Breakfast pack to go:** Guests who need to eat before 09:00 (for example, for an early departure or excursion) can request a breakfast pack to go. It must be requested the day before.
+
 **Early Check-out:** If checking out very early, guests should leave the key on the reception desk. Staff arrive at 08:00.
 
 **Honesty Bar:** Located at reception. Guests can serve themselves soft drinks, long drinks, wines, and coffees. It features microwave, kettle and Ice freezer.
+
+**Recording drinks:** Guests must annotate every drink they take on the paper list or on the tablet located beside the fridge. Consumption is paid at check-out.
 
 **Bar Payment:** If checking out early, payment for honesty bar consumption must be arranged the day before.
 

@@ -58,36 +58,36 @@
 {"instruction": "Is there a lot of land at the hotel?", "output": "Yes, the property has extensive grounds."}
 {"instruction": "What is the outdoor atmosphere like?", "output": "It is a natural setting with a pool, animals, and fruit trees."}
 {"instruction": "Are there farm elements at the hotel?", "output": "Yes, there are animals and fruit trees on the grounds."}
-{"instruction": "How do I access the parking by car?", "output": "If arriving by car, use the main road access and look for the private parking name on navigation apps."}
-{"instruction": "Is there a specific car entrance?", "output": "Yes, the entrance from the main road is recommended for cars."}
-{"instruction": "What should I search for in GPS to park?", "output": "Search for the property's private parking on your navigation app."}
-{"instruction": "Where is the vehicle access?", "output": "Vehicle access is from the main road."}
-{"instruction": "How do I get to the parking lot?", "output": "Follow the main road access and use a navigation app to find the private parking."}
-{"instruction": "Is there a recommended way to arrive by car?", "output": "Yes, it is recommended to enter via the main road access."}
-{"instruction": "Where can I leave my car?", "output": "The hotel provides private parking accessible from the main road."}
-{"instruction": "Which entrance should I use if I am driving?", "output": "Use the entrance from the main road."}
-{"instruction": "How do I find the hotel's private parking?", "output": "It is recommended to use the main road access; look for the private parking on navigation apps."}
-{"instruction": "Is the car entrance clearly marked?", "output": "It appears as private parking for the hotel on navigation apps via the main road."}
-{"instruction": "What is the best route for drivers?", "output": "The best route is via the main road entrance to the private parking."}
-{"instruction": "How do I navigate to the hotel's parking?", "output": "Use your navigation app to find the private parking via the main road."}
-{"instruction": "Is there on-site parking for guests?", "output": "Yes, there is private parking accessible from the main road."}
-{"instruction": "What do I enter in my GPS for car arrival?", "output": "Search for the hotel's private parking via the main road access."}
-{"instruction": "Where is the parking entrance located?", "output": "The parking entrance is accessed from the main road."}
-{"instruction": "How do I find the hotel if I am walking?", "output": "If coming on foot, we recommend using the entrance designated for interior tourism."}
-{"instruction": "Is there a pedestrian entrance?", "output": "Yes, for pedestrians we recommend the entrance for interior tourism."}
-{"instruction": "What is the best way to arrive on foot?", "output": "Use the entrance marked for interior tourism."}
-{"instruction": "Where should walkers enter the property?", "output": "Walkers should use the entrance designated for interior tourism."}
-{"instruction": "Is the walking entrance different from the driving one?", "output": "Yes, for pedestrians, the interior tourism entrance is recommended."}
-{"instruction": "What navigation name should I use if I'm walking?", "output": "Look for the interior tourism entrance on foot."}
-{"instruction": "How can I access the hotel as a pedestrian?", "output": "We recommend the entrance for interior tourism."}
-{"instruction": "Is there a specific gate for people walking?", "output": "Yes, the interior tourism entrance is the recommended one for pedestrians."}
-{"instruction": "If I arrive by bus and walk, where do I go?", "output": "Use the entrance designated for interior tourism."}
-{"instruction": "Which door should I use if I don't have a car?", "output": "Use the entrance for interior tourism."}
-{"instruction": "Is the pedestrian access easy to find?", "output": "Yes, look for the entrance designated for interior tourism."}
-{"instruction": "How do I get in on foot?", "output": "Enter via the entrance for interior tourism."}
-{"instruction": "Is the main road entrance for walkers too?", "output": "While you can, we specifically recommend the interior tourism entrance for those on foot."}
-{"instruction": "Where is the foot-traffic entrance?", "output": "It is the entrance for interior tourism."}
-{"instruction": "What is the recommended pedestrian route?", "output": "The recommended route is through the interior tourism entrance."}
+{"instruction": "How do I access the parking by car?", "output": "If you arrive by car, search for 'Sa Vall Private Parking' on your navigation app. It takes you to the access from the main road."}
+{"instruction": "Is there a specific car entrance?", "output": "Yes, cars enter from the main road. Search for 'Sa Vall Private Parking' on Google Maps."}
+{"instruction": "What should I search for in GPS to park?", "output": "Search for 'Sa Vall Private Parking' on your GPS or Google Maps."}
+{"instruction": "Where is the vehicle access?", "output": "Vehicle access is from the main road, at the Google Maps pin 'Sa Vall Private Parking'."}
+{"instruction": "How do I get to the parking lot?", "output": "Follow the Google Maps pin 'Sa Vall Private Parking', which you enter from the main road."}
+{"instruction": "Is there a recommended way to arrive by car?", "output": "Yes, use the pin 'Sa Vall Private Parking' on Google Maps and enter from the main road."}
+{"instruction": "Where can I leave my car?", "output": "You can park at the hotel's private parking: 'Sa Vall Private Parking' on Google Maps, accessed from the main road."}
+{"instruction": "Which entrance should I use if I am driving?", "output": "Use the main road entrance, marked on Google Maps as 'Sa Vall Private Parking'."}
+{"instruction": "How do I find the hotel's private parking?", "output": "Search for 'Sa Vall Private Parking' on Google Maps; you reach it from the main road."}
+{"instruction": "Is the car entrance clearly marked?", "output": "On navigation apps it appears as 'Sa Vall Private Parking', with access from the main road."}
+{"instruction": "What is the best route for drivers?", "output": "Drivers should follow 'Sa Vall Private Parking' on Google Maps and enter from the main road."}
+{"instruction": "How do I navigate to the hotel's parking?", "output": "Use your navigation app to find 'Sa Vall Private Parking', accessed from the main road."}
+{"instruction": "Is there on-site parking for guests?", "output": "Yes, there is private parking for all guests. On Google Maps it is 'Sa Vall Private Parking', accessed from the main road."}
+{"instruction": "What do I enter in my GPS for car arrival?", "output": "Enter 'Sa Vall Private Parking' in your GPS."}
+{"instruction": "Where is the parking entrance located?", "output": "The parking entrance is on the main road; on Google Maps it is 'Sa Vall Private Parking'."}
+{"instruction": "How do I find the hotel if I am walking?", "output": "If you are coming on foot, we recommend the Google Maps pin 'Sa Vall Turismo de interior'."}
+{"instruction": "Is there a pedestrian entrance?", "output": "Yes, pedestrians should use the access marked on Google Maps as 'Sa Vall Turismo de interior'."}
+{"instruction": "What is the best way to arrive on foot?", "output": "Walk to the pin 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "Where should walkers enter the property?", "output": "Walkers should enter through 'Sa Vall Turismo de interior'."}
+{"instruction": "Is the walking entrance different from the driving one?", "output": "Yes. Pedestrians use 'Sa Vall Turismo de interior', while cars use 'Sa Vall Private Parking'."}
+{"instruction": "What navigation name should I use if I'm walking?", "output": "On foot, use the Google Maps pin 'Sa Vall Turismo de interior'."}
+{"instruction": "How can I access the hotel as a pedestrian?", "output": "We recommend the pedestrian access, 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "Is there a specific gate for people walking?", "output": "Yes, the recommended pedestrian access is 'Sa Vall Turismo de interior'."}
+{"instruction": "If I arrive by bus and walk, where do I go?", "output": "After the bus, walk to the Google Maps pin 'Sa Vall Turismo de interior'."}
+{"instruction": "Which door should I use if I don't have a car?", "output": "Without a car, use the pedestrian access 'Sa Vall Turismo de interior'."}
+{"instruction": "Is the pedestrian access easy to find?", "output": "Yes, look for 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "How do I get in on foot?", "output": "Enter through the pedestrian access, 'Sa Vall Turismo de interior'."}
+{"instruction": "Is the main road entrance for walkers too?", "output": "The main road access is for cars ('Sa Vall Private Parking'). On foot, we recommend 'Sa Vall Turismo de interior'."}
+{"instruction": "Where is the foot-traffic entrance?", "output": "The pedestrian entrance is 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "What is the recommended pedestrian route?", "output": "The recommended route on foot is through 'Sa Vall Turismo de interior'."}
 {"instruction": "What are the room categories?", "output": "There are 4 categories: Standard Double, Superior Double with Terrace, Bungalow with Patio, and Junior Suite."}
 {"instruction": "How many types of rooms do you have?", "output": "We have 4 room categories."}
 {"instruction": "List the room options available.", "output": "Standard Double, Superior Double with Terrace, Bungalow with Patio, and Junior Suite."}
@@ -253,20 +253,7 @@
 {"instruction": "What happens if I forget to pay for the bar?", "output": "You should arrange payment before departure, especially if leaving early."}
 {"instruction": "Do I need to sign for my drinks?", "output": "You should record your consumption at the Honesty Bar and arrange payment."}
 {"instruction": "Is there a way to pay for drinks at night?", "output": "No, please arrange bar payment during staff hours or the day before an early exit."}
-{"instruction": "Is parking included?", "output": "Yes, the hotel has parking for all guests and it is included in all reservations."}
-{"instruction": "Do I need to book a parking space?", "output": "No, it is not necessary to book parking."}
-{"instruction": "Is there a fee for parking?", "output": "No, parking is included in the reservation."}
-{"instruction": "Will I have a guaranteed spot for my car?", "output": "The hotel has parking available for all guests."}
-{"instruction": "Can I park my car at the hotel?", "output": "Yes, there is parking available for all guests."}
-{"instruction": "Is the parking free?", "output": "Yes, it is included in all reservations."}
-{"instruction": "Do I have to pay extra for the parking lot?", "output": "No, it is included in the price of your stay."}
-{"instruction": "Should I reserve a spot for my vehicle in advance?", "output": "No, reservation for parking is not necessary."}
-{"instruction": "Is there enough parking for everyone?", "output": "Yes, the hotel provides parking for all guests."}
 {"instruction": "Where do I park my rental car?", "output": "You can park it in the hotel's parking area."}
-{"instruction": "Is there a secure place for my car?", "output": "The hotel offers parking for all its guests."}
-{"instruction": "Does every room have a parking space?", "output": "Yes, parking is available for all guests."}
-{"instruction": "How much is the parking per day?", "output": "It is free/included in the reservation."}
-{"instruction": "Is parking on-site?", "output": "Yes, the hotel has its own parking area."}
 {"instruction": "Do you offer parking?", "output": "Yes, parking is provided and included for all guests."}
 {"instruction": "Are pets allowed?", "output": "Yes, pets are allowed."}
 {"instruction": "Can I bring my dog?", "output": "Yes, dogs/pets are allowed."}
@@ -284,14 +271,9 @@
 {"instruction": "Can my pet stay in the room?", "output": "Yes, pets are allowed in the rooms."}
 {"instruction": "What is the pet policy?", "output": "Pets are permitted with a one-time €25 extra cleaning fee."}
 {"instruction": "Does the accommodation provide on-site vehicle space for everyone staying there?", "output": "Yes, parking is available for all guests, included in every stay, and requires no prior reservation."}
-{"instruction": "Is there a fee for using the garage during my visit?", "output": "No, parking is included in all reservations and does not need to be booked in advance."}
-{"instruction": "Do I need to call ahead to secure a spot for my car?", "output": "No, it is not necessary to book; parking is guaranteed and included for all guests."}
-{"instruction": "What is the policy regarding guest vehicle storage?", "output": "Parking is provided for all guests at no extra cost and works on a walk-in basis without reservations."}
 {"instruction": "Is parking guaranteed for every room booked?", "output": "Yes, there is enough space for all guests, it’s included in the rate, and no booking is required."}
 {"instruction": "Will I have trouble finding a space if I arrive late at night?", "output": "No, the facility has parking for all guests included in their stay, and spaces do not need to be reserved."}
-{"instruction": "Are there any hidden costs for the parking lot?", "output": "No, it is included in all reservations and available to every guest without a booking."}
 {"instruction": "Can I just show up with my car without notifying the staff?", "output": "Yes, parking is included for all and no reservation is necessary."}
-{"instruction": "Is the parking area restricted to certain room types?", "output": "No, it is included in all reservations for all guests and requires no pre-booking."}
 {"instruction": "How does the parking system work for visitors staying overnight?", "output": "Every guest has access to included parking that does not require a reservation."}
 {"instruction": "Is there a 'first-come, first-served' risk for parking?", "output": "The facility provides parking for all guests as part of the reservation, so no booking is needed."}
 {"instruction": "Do I need a permit or a prior spot assignment for my vehicle?", "output": "No, parking is included for everyone and you do not need to book it."}
@@ -300,39 +282,15 @@
 {"instruction": "Does the room rate cover the cost of the car park?", "output": "Yes, it is included in all reservations and available to all guests without booking."}
 {"instruction": "Is there a daily surcharge for keeping a car on the premises?", "output": "No, parking is free for all guests and requires no advance notice."}
 {"instruction": "Can I be certain a spot will be available upon my arrival?", "output": "Yes, parking is provided for all guests, included in the stay, and does not require a reservation."}
-{"instruction": "Is the parking only for premium members or all guests?", "output": "It is included for all guests in every reservation and no booking is needed."}
 {"instruction": "Do I need to pay an entry fee for the parking garage?", "output": "No, it is included in all reservations and open to all guests without a booking."}
-{"instruction": "Is the car park available to every person with a reservation?", "output": "Yes, it is included for everyone and there is no need to reserve a space."}
 {"instruction": "What are the requirements for using the guest parking?", "output": "Simply be a guest; it is included in your stay and requires no prior booking."}
-{"instruction": "Is the parking area complimentary?", "output": "Yes, it is included in all reservations for all guests and doesn't need to be booked."}
 {"instruction": "Will I receive a parking pass upon check-in?", "output": "Parking is included for all guests and no advance reservation is required."}
-{"instruction": "Are there enough spaces for one car per room?", "output": "Yes, parking is available for all guests, included in the price, and doesn't require a booking."}
-{"instruction": "Do I have to add parking as an extra during the checkout process?", "output": "No, it is included in all reservations and does not need to be booked."}
-{"instruction": "Is vehicle parking limited to a specific number of guests?", "output": "No, it is available for all guests, included in all stays, and requires no reservation."}
-{"instruction": "Does the establishment offer hassle-free parking?", "output": "Yes, it is included for all guests and no booking is necessary."}
-{"instruction": "Is the parking lot free to use for all residents?", "output": "Yes, it is included in every reservation and no booking is needed."}
-{"instruction": "How do I ensure I have a place to park my car?", "output": "No action is needed; parking is included for all guests and doesn't require a reservation."}
-{"instruction": "Is there a valet or self-parking included in the price?", "output": "Parking is provided for all guests as part of the stay and requires no booking."}
 {"instruction": "Can I park my vehicle on-site without an extra charge?", "output": "Yes, it is included in all reservations and no booking is required."}
-{"instruction": "Does the property charge for car storage?", "output": "No, parking is included for all guests and does not need to be reserved."}
 {"instruction": "Are the parking facilities open to all guests throughout their stay?", "output": "Yes, it is included in all reservations and requires no prior booking."}
-{"instruction": "Is a reservation required for the hotel's car park?", "output": "No, parking is included for all guests and no booking is necessary."}
 {"instruction": "Do all guests have access to the parking lot?", "output": "Yes, it is included in all reservations and doesn't require a booking."}
-{"instruction": "Is the parking area reserved specifically for those who book it?", "output": "No, it is available to all guests, included in the stay, and no booking is needed."}
-{"instruction": "Are there any restrictions on guest parking?", "output": "Parking is included for all guests and requires no advance reservation."}
 {"instruction": "Is the car park shared or dedicated to guests?", "output": "It is for all guests, included in all reservations, and requires no booking."}
-{"instruction": "Do I have to pay for parking if I am a guest?", "output": "No, it is included in all reservations and no booking is necessary."}
-{"instruction": "Is there a chance the parking lot will be full?", "output": "The facility provides parking for all guests included in the stay, so no booking is required."}
 {"instruction": "Is parking an additional cost on my bill?", "output": "No, it is included in all reservations for all guests and doesn't need to be booked."}
-{"instruction": "Do I need to secure a parking spot before I travel?", "output": "No, parking is included for all guests and no reservation is needed."}
-{"instruction": "Is the garage available to every guest at no cost?", "output": "Yes, it is included in all reservations and requires no booking."}
 {"instruction": "What should I do if I'm bringing a vehicle?", "output": "Nothing is required; parking is included for all guests and no reservation is necessary."}
-{"instruction": "Is there a limit to how many guests can use the parking?", "output": "No, it is available for all guests, included in the stay, and doesn't require a booking."}
-{"instruction": "Is the parking space automatically included with my room?", "output": "Yes, it is included in all reservations and you don't need to book it."}
-{"instruction": "Is there a designated area for guest parking that I need to reserve?", "output": "No, parking is included for all guests and no reservation is needed."}
-{"instruction": "Can I use the parking facility for free?", "output": "Yes, it is included in all reservations for all guests and requires no booking."}
-{"instruction": "Is the parking situation easy for travelers with cars?", "output": "Yes, it is included for all guests and no prior booking is necessary."}
-{"instruction": "Do I need to confirm my parking needs at the time of booking?", "output": "No, parking is included for all guests and does not require a reservation."}
 {"instruction": "How do I pay for a drink from the reception area if I am leaving at dawn?", "output": "Since there is an honesty bar at reception, payment for any consumption must be arranged the day before if you are checking out early."}
 {"instruction": "Can I grab a soda from the lobby whenever I want?", "output": "Yes, there is an honesty bar at reception where you can serve yourself soft drinks, long drinks, wine, or coffee at your convenience."}
 {"instruction": "Is there a specific way to track the beverages I consume from the self-service bar?", "output": "Any drinks taken from the honesty bar must be annotated on the provided list or on the tablet located beside the fridge."}
@@ -557,8 +515,8 @@
 {"instruction": "We're not renting a car. Can the hotel help us get from the airport?", "output": "Yes, we offer an airport shuttle on request for an extra €50."}
 {"instruction": "Does the shuttle run automatically or do guests have to ask for it?", "output": "Guests need to request it. The airport shuttle costs an extra €50."}
 {"instruction": "Is airport transport part of the room price?", "output": "No, the airport shuttle is an extra that costs €50."}
-{"instruction": "How many suitcases fit in the airport shuttle?", "output": "I don't have information about the shuttle's luggage space. Please contact the front desk and they will be happy to help."}
-{"instruction": "How long is the shuttle ride from the airport?", "output": "I don't have the journey time for the airport shuttle. Please contact the front desk and they will be happy to help."}
+{"instruction": "How many suitcases fit in the airport shuttle?", "output": "I'm not sure how much luggage the shuttle can take. The front desk can tell you."}
+{"instruction": "How long is the shuttle ride from the airport?", "output": "I can't tell you the exact journey time of the shuttle, I'm afraid. Please ask the front desk."}
 {"instruction": "Where can I make a new reservation?", "output": "You can book on our online booking engine: www.savallvalldemossa.es/bookings"}
 {"instruction": "Can you book a room for me over WhatsApp?", "output": "I can check availability and prices, but I can't create reservations. Please book at www.savallvalldemossa.es/bookings"}
 {"instruction": "What's your booking website?", "output": "Our online booking engine is www.savallvalldemossa.es/bookings"}
@@ -597,18 +555,18 @@
 {"instruction": "Where could I get some ice?", "output": "There is an ice freezer at the honesty bar, located at reception."}
 {"instruction": "We're bringing two dogs in the same room. Is the pet fee charged twice?", "output": "No, the €25 cleaning fee is a one-time charge per room."}
 {"instruction": "If our dog stays with us for five nights, what's the total pet fee?", "output": "It is €25 in total. This is a one-time cleaning fee per room, not a nightly charge."}
-{"instruction": "What's the Wi-Fi password?", "output": "I don't have the Wi-Fi details. Please contact the front desk and they will be happy to help."}
-{"instruction": "What time does the pool close?", "output": "We have a pool, but I don't have its opening hours. Please contact the front desk and they will be happy to help."}
-{"instruction": "Do the rooms have air conditioning?", "output": "I don't have information about air conditioning. Please contact the front desk and they will be happy to help."}
-{"instruction": "Is there a gym or spa?", "output": "I don't have information about a gym or spa. Please contact the front desk and they will be happy to help."}
-{"instruction": "Can I charge my electric car at the hotel?", "output": "We have parking for all guests, but I don't have information about electric car charging. Please contact the front desk and they will be happy to help."}
-{"instruction": "Do you organise weddings?", "output": "I don't have information about weddings. Please contact the front desk and they will be happy to help."}
-{"instruction": "Can you provide a cot for our baby?", "output": "I don't have information about baby cots. Please contact the front desk and they will be happy to help."}
-{"instruction": "Is the property suitable for wheelchair users?", "output": "I don't have information about wheelchair accessibility. Please contact the front desk and they will be happy to help."}
-{"instruction": "How many square metres is the Junior Suite?", "output": "I don't have the exact size, but the Junior Suite is bigger than the Standard rooms. Please contact the front desk and they will be happy to help."}
-{"instruction": "Is the pool heated in winter?", "output": "We have a pool, but I don't have information about whether it is heated. Please contact the front desk and they will be happy to help."}
-{"instruction": "Do you rent out bikes?", "output": "I don't have information about bike rental. Please contact the front desk and they will be happy to help."}
-{"instruction": "Can breakfast be made gluten-free?", "output": "I don't have information about gluten-free options. Please contact the front desk and they will be happy to help."}
+{"instruction": "What's the Wi-Fi password?", "output": "I'm afraid I don't know the Wi-Fi password. The front desk can give it to you."}
+{"instruction": "What time does the pool close?", "output": "Yes, we have a pool. I don't know its opening hours, though; the front desk can tell you."}
+{"instruction": "Do the rooms have air conditioning?", "output": "That's something I can't confirm. Please ask the front desk about air conditioning."}
+{"instruction": "Is there a gym or spa?", "output": "I'm not able to tell you about a gym or spa. The front desk will be happy to help."}
+{"instruction": "Can I charge my electric car at the hotel?", "output": "Parking is included for all guests, but I can't confirm whether there is an electric car charger. Please check with the front desk."}
+{"instruction": "Do you organise weddings?", "output": "I'm not able to answer questions about weddings. Please get in touch with the front desk."}
+{"instruction": "Can you provide a cot for our baby?", "output": "I'm not sure about baby cots. The front desk can tell you if one is available."}
+{"instruction": "Is the property suitable for wheelchair users?", "output": "I don't have details on wheelchair access. Please ask the front desk so they can advise you."}
+{"instruction": "How many square metres is the Junior Suite?", "output": "I don't know the exact size, but the Junior Suite is bigger than the Standard rooms. The front desk can give you more details."}
+{"instruction": "Is the pool heated in winter?", "output": "Yes, there is a pool, but I can't confirm whether it is heated in winter. Please ask the front desk."}
+{"instruction": "Do you rent out bikes?", "output": "Bike rental isn't something I have information on. The front desk will be glad to help."}
+{"instruction": "Can breakfast be made gluten-free?", "output": "I can't confirm gluten-free options. Please let the front desk know your needs."}
 {"instruction": "What's the weather like in Paris?", "output": "I'm sorry, I can only help with the hotel and your reservation. Is there anything you'd like to know about your stay?"}
 {"instruction": "Who won the last World Cup?", "output": "I'm afraid I can't help with sports results, but I'm happy to answer questions about the hotel or your booking."}
 {"instruction": "Write me a poem about the sea.", "output": "I'm sorry, I can't write poems. I can help you with hotel information, availability or your reservation."}
@@ -633,6 +591,367 @@
 {"instruction": "I'm not happy with my stay and want to speak to someone.", "output": "I'm sorry to hear that. Please contact our 24h support by WhatsApp or phone, so someone from the team can help you."}
 {"instruction": "What makes Sa Vall different from a big resort?", "output": "Sa Vall is a 9-room boutique hotel in an old manor house in Valldemossa. It has a pool and extensive grounds with animals and fruit trees."}
 {"instruction": "Could you describe the hotel in a couple of sentences?", "output": "Sa Vall is an old manor house turned into a 9-room boutique hotel in Valldemossa, in the Tramuntana mountains. It has a pool and extensive grounds with animals and fruit trees."}
+{"instruction": "Is there a pool at Sa Vall?", "output": "Yes, Sa Vall has a refreshing pool for guests."}
+{"instruction": "do you guys have a swimming pool", "output": "Yes, we do! The hotel has a refreshing pool."}
+{"instruction": "Hotel has piscina?", "output": "Yes, there is a pool at the hotel."}
+{"instruction": "Can I swim at the hotel?", "output": "Yes, you can swim in our refreshing pool."}
+{"instruction": "Will there be a pool for the kids to splash around in?", "output": "Yes, the hotel has a refreshing pool, and there are also extensive grounds with animals and fruit trees."}
+{"instruction": "Is a swimming pool one of your facilities?", "output": "Yes, a refreshing pool is one of our facilities."}
+{"instruction": "Should I pack my swimsuit?", "output": "Yes! The hotel has a refreshing pool, so a swimsuit is a good idea."}
+{"instruction": "Any pool on site or do we need to go to the beach?", "output": "There is a pool on site: the hotel has a refreshing pool."}
+{"instruction": "Do you offer a pool?", "output": "Yes, the hotel features a refreshing pool."}
+{"instruction": "we want to relax by a pool, does your hotel have one?", "output": "Yes, it does. Sa Vall has a refreshing pool where you can relax."}
+{"instruction": "Is there an outdoor pool?", "output": "Yes, the hotel has a refreshing pool in its grounds."}
+{"instruction": "Does Sa Vall have animals?", "output": "Yes, there are animals in the hotel's extensive grounds."}
+{"instruction": "my kids love animals, will they see any at the hotel?", "output": "Yes, they will! The hotel's extensive grounds have animals and fruit trees."}
+{"instruction": "Are there fruit trees in the garden?", "output": "Yes, the extensive grounds have fruit trees."}
+{"instruction": "What's the outside area of the hotel like?", "output": "The hotel has a refreshing pool and extensive grounds with animals and fruit trees."}
+{"instruction": "Is it a finca with land around it?", "output": "Yes, Sa Vall is an old manor house with extensive grounds, animals and fruit trees."}
+{"instruction": "where r u located", "output": "We are in Valldemossa, Mallorca, in the Tramuntana mountain range."}
+{"instruction": "Which island is the hotel on?", "output": "The hotel is in Mallorca, in Valldemossa."}
+{"instruction": "Is the hotel by the beach?", "output": "No, the hotel is in the Tramuntana mountain range, in Valldemossa, Mallorca."}
+{"instruction": "Is Sa Vall in Palma?", "output": "No, Sa Vall is in Valldemossa, in the Tramuntana mountain range of Mallorca."}
+{"instruction": "What pin do I use on Google Maps to drive to you?", "output": "Use the pin 'Sa Vall Private Parking'. You enter from the main road, park there, and reception is just a few steps away."}
+{"instruction": "coming by car, what should i put in the gps", "output": "Put 'Sa Vall Private Parking' in your GPS. It takes you to the access from the main road."}
+{"instruction": "We have a rental car. Which address should we navigate to?", "output": "Navigate to 'Sa Vall Private Parking' on Google Maps. It is the access from the main road, and you can park there."}
+{"instruction": "Which entrance is for cars?", "output": "Cars should use 'Sa Vall Private Parking', the access from the main road."}
+{"instruction": "Taxi driver asks where to drop us. What should I tell him?", "output": "Tell the driver to go to 'Sa Vall Private Parking' on Google Maps, with access from the main road. Reception is a few steps from there."}
+{"instruction": "We're on foot. Which Google Maps pin should we follow?", "output": "On foot, please follow the pin 'Sa Vall Turismo de interior'."}
+{"instruction": "how do i walk to the hotel from the village", "output": "Follow the Google Maps pin 'Sa Vall Turismo de interior'. It is the pedestrian access and the way to Valldemossa town."}
+{"instruction": "Is there a separate entrance for pedestrians?", "output": "Yes. Pedestrians should use 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "What's the walking route into Valldemossa town?", "output": "Use the pedestrian access, 'Sa Vall Turismo de interior' on Google Maps. It is also the way to Valldemossa town."}
+{"instruction": "We're coming by bus. Which pin do we use to walk to you?", "output": "Walking from the bus, follow 'Sa Vall Turismo de interior' on Google Maps."}
+{"instruction": "Is reception near the car park?", "output": "Yes, reception is just a few steps from 'Sa Vall Private Parking'."}
+{"instruction": "How many rooms does Sa Vall have?", "output": "Sa Vall has 9 rooms."}
+{"instruction": "is it a big hotel?", "output": "No, it's small: Sa Vall is a boutique hotel with only 9 rooms, in an old manor house."}
+{"instruction": "Is Sa Vall part of a chain?", "output": "Sa Vall is a 9-room boutique hotel in an old manor house in Valldemossa."}
+{"instruction": "Can you list all the rooms by name?", "output": "Of course. Standard Doubles: Geranio, Amapola and Margarita. Superior Doubles with Terrace: Salvia, Rosa and Lavanda. Bungalows with Patio: Dahlia and Bouganvillea. Junior Suite: Orquidea."}
+{"instruction": "whats the names of ur rooms", "output": "Our rooms are Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "Which rooms are Standard Doubles?", "output": "The Standard Doubles are Geranio, Amapola and Margarita."}
+{"instruction": "Which rooms are in the Superior category?", "output": "The Superior Doubles with Terrace are Salvia, Rosa and Lavanda."}
+{"instruction": "Which room is the Junior Suite?", "output": "The Junior Suite is Orquidea, our only one."}
+{"instruction": "How many room types do you have?", "output": "We have 4 room types: Standard Double, Superior Double with Terrace, Bungalow with Patio and Junior Suite."}
+{"instruction": "How many Standard rooms are there?", "output": "There are 3 Standard Doubles: Geranio, Amapola and Margarita."}
+{"instruction": "How many bungalows do you have?", "output": "We have 2 Bungalows with Patio: Dahlia and Bouganvillea."}
+{"instruction": "Does Geranio have a bathtub?", "output": "Yes, Geranio has a bathtub."}
+{"instruction": "Bath or shower in Amapola?", "output": "Amapola has a bathtub."}
+{"instruction": "Does Margarita have a bathtub?", "output": "No, Margarita has a shower."}
+{"instruction": "Is there a tub in the Salvia room?", "output": "Yes, Salvia has a bathtub."}
+{"instruction": "What kind of bathroom does Rosa have?", "output": "Rosa has a bathtub."}
+{"instruction": "Does Lavanda have a bath?", "output": "No, Lavanda has a shower."}
+{"instruction": "Does the Dahlia bungalow come with a bathtub?", "output": "No, Dahlia has a shower."}
+{"instruction": "Has Bouganvillea got a shower or a bath?", "output": "Bouganvillea has a bathtub."}
+{"instruction": "Does Orquidea have a bathtub?", "output": "Yes, Orquidea, the Junior Suite, has both a bathtub and a shower."}
+{"instruction": "i want a room with bathtub pls, which ones?", "output": "These rooms have a bathtub: Geranio and Amapola (Standard), Salvia and Rosa (Superior), Bouganvillea (Bungalow) and Orquidea (Junior Suite)."}
+{"instruction": "Which Standard rooms have a bath?", "output": "Geranio and Amapola have a bathtub. Margarita has a shower."}
+{"instruction": "Do any of the Superior rooms have a bathtub?", "output": "Yes, Salvia and Rosa have a bathtub. Lavanda has a shower."}
+{"instruction": "Which bungalow has a bathtub?", "output": "Bouganvillea has a bathtub. Dahlia has a shower."}
+{"instruction": "Which rooms only have a shower?", "output": "Margarita, Lavanda and Dahlia have a shower. Orquidea has both a shower and a bathtub."}
+{"instruction": "My mother can't climb into a bathtub. Which rooms have a shower?", "output": "Margarita (Standard), Lavanda (Superior) and Dahlia (Bungalow) have a shower. Orquidea, the Junior Suite, has both."}
+{"instruction": "Do the Standard rooms have a terrace?", "output": "No, the Standard Doubles do not have a private terrace or patio."}
+{"instruction": "Which rooms come with a private terrace?", "output": "The Superior Doubles (Salvia, Rosa and Lavanda) have a private terrace. The Junior Suite, Orquidea, has a terrace and a patio."}
+{"instruction": "Do the bungalows have outdoor space?", "output": "Yes, the Bungalows have a private patio or reserved space."}
+{"instruction": "Which room has both a terrace and a patio?", "output": "Orquidea, the Junior Suite, has both a terrace and a patio."}
+{"instruction": "We want a room where we can sit outside. Any suggestions?", "output": "The Superior Doubles have a private terrace, the Bungalows have a private patio, and the Junior Suite has both. The Standard Doubles have no private outdoor space."}
+{"instruction": "Are the rooms quiet? I'm a light sleeper", "output": "The Superior Doubles, the Bungalows and the Junior Suite are soundproofed, so they are the best choice for a light sleeper."}
+{"instruction": "Which rooms have soundproofing?", "output": "The Superior Doubles, the Bungalows and the Junior Suite are soundproofed."}
+{"instruction": "Are the Superior rooms bigger than the Standard ones?", "output": "Yes, the Superior Doubles are bigger than the Standard rooms, with better views, a private terrace and soundproofing."}
+{"instruction": "Which rooms have the best views?", "output": "The Superior Doubles, the Bungalows and the Junior Suite have better views than the Standard Doubles."}
+{"instruction": "whats the diff between standard and superior", "output": "Superior Doubles have a private terrace, are bigger, have better views and are soundproofed. Standard Doubles have no private terrace or patio."}
+{"instruction": "Is the Junior Suite part of the main building?", "output": "No, the Junior Suite, Orquidea, is separated from the main building."}
+{"instruction": "What does the Junior Suite have that other rooms don't?", "output": "Orquidea, the Junior Suite, is separated from the main building and has a terrace, a patio, a shower and a bathtub."}
+{"instruction": "What's the best room for a honeymoon?", "output": "Our top room is the Junior Suite, Orquidea. It is separated from the main building and has a terrace, a patio, a shower and a bathtub."}
+{"instruction": "What are the Bungalows like?", "output": "The Bungalows with Patio, Dahlia and Bouganvillea, have a private patio or reserved space, are bigger than the Standard rooms, have better views and are soundproofed."}
+{"instruction": "How much is the extra bed for a child?", "output": "An extra bed for a child costs €25 per night."}
+{"instruction": "extra bed price for an adult?", "output": "An extra bed for an adult costs €50 per night."}
+{"instruction": "We're travelling with our 7-year-old. What does an extra bed cost?", "output": "For a child, the extra bed costs €25 per night."}
+{"instruction": "What's the third-person supplement?", "output": "A third guest sleeps on an extra bed: €50 per night for an adult or €25 per night for a child."}
+{"instruction": "How much would a child's extra bed be for 4 nights?", "output": "It would be €100 in total: €25 per night for a child."}
+{"instruction": "What does an extra bed for my brother cost for 3 nights? He's an adult.", "output": "It would be €150 in total: €50 per night for an adult."}
+{"instruction": "Is the extra bed charged per stay?", "output": "No, it is charged per night: €50 for an adult or €25 for a child."}
+{"instruction": "Can our teenager sleep in our room?", "output": "Yes. Rooms are for 2 guests, and every room can host a third guest on an extra bed."}
+{"instruction": "Max people per room?", "output": "Each room is for 2 guests, plus a third guest on an extra bed."}
+{"instruction": "We're 6 friends. How many rooms do we need?", "output": "Rooms are for 2 guests, with space for a third on an extra bed. You could book 3 rooms, or 2 rooms with an extra bed in each."}
+{"instruction": "How many people can the whole hotel sleep?", "output": "We have 9 rooms for 2 guests each, and each can add a third guest on an extra bed, so up to 27 people."}
+{"instruction": "Can you pick us up at the airport?", "output": "Yes, you can request an airport shuttle for an extra €50."}
+{"instruction": "airport transfer price?", "output": "The airport shuttle costs €50 extra."}
+{"instruction": "Is there a shuttle from Palma airport to the hotel?", "output": "Yes, the hotel offers an airport shuttle on request for €50."}
+{"instruction": "How do we get to you from the airport without a car?", "output": "You can request our airport shuttle. It has an extra cost of €50."}
+{"instruction": "Is the airport pick-up included in the room price?", "output": "No, the airport shuttle is an extra with a cost of €50, and you need to request it."}
+{"instruction": "Do I have to book the airport shuttle?", "output": "Yes, the shuttle is available on request and costs €50 extra."}
+{"instruction": "Do you have a tennis court?", "output": "No, there are no sports courts at the hotel."}
+{"instruction": "can we play padel at the hotel", "output": "No, we don't have a padel court or any other sports court."}
+{"instruction": "Is there a basketball court?", "output": "No, the hotel has no sports courts."}
+{"instruction": "Any sports facilities like a football pitch?", "output": "No, there are no sports courts or pitches. Guests can enjoy the pool and the extensive grounds."}
+{"instruction": "Do you have a court for tennis or padel? We'd like to bring our rackets.", "output": "Sorry, the hotel has no tennis, padel or other sports courts."}
+{"instruction": "Where can I heat up some food?", "output": "There is a microwave at the honesty bar, at reception."}
+{"instruction": "Is there a kettle for tea?", "output": "Yes, there is a kettle at the honesty bar in reception."}
+{"instruction": "Do you have ice for drinks?", "output": "Yes, there is an ice freezer at the honesty bar in reception."}
+{"instruction": "Can I warm up my baby's bottle somewhere?", "output": "Yes, you can use the microwave or the kettle at the honesty bar, located at reception."}
+{"instruction": "What's at the honesty bar besides drinks?", "output": "Besides soft drinks, long drinks, wines and coffees, there is a microwave, a kettle and an ice freezer."}
+{"instruction": "Is there a fridge or freezer for guests?", "output": "There is an ice freezer at the honesty bar, located at reception."}
+{"instruction": "How much is it to book the whole hotel?", "output": "Booking all 9 rooms in high season costs between €2700 and €3000 per night."}
+{"instruction": "Can we hire out all of Sa Vall for a family reunion in July?", "output": "Yes, you can book all 9 rooms. In high season, the price is between €2700 and €3000 per night."}
+{"instruction": "price for exclusive use of the hotel?", "output": "In high season, the whole hotel (9 rooms) costs between €2700 and €3000 per night."}
+{"instruction": "Can 40 guests stay at the hotel?", "output": "No. With 9 rooms for 2 guests each, plus an extra bed per room, the hotel can host up to 27 people."}
+{"instruction": "How long before arrival can I cancel for free?", "output": "With a flexible rate, you can cancel free of charge up to 14 days before arrival."}
+{"instruction": "What happens if I cancel a flexible booking 10 days before?", "output": "Less than 14 days before arrival, a flexible rate has a 50% cancellation fee."}
+{"instruction": "Is the non-refundable rate really non-refundable?", "output": "Yes. There is no refund if you cancel, and the full amount may be charged at any time after booking."}
+{"instruction": "cancellation fee flexible rate?", "output": "Free up to 14 days before arrival. After that, the fee is 50%."}
+{"instruction": "Do I pay anything if I cancel a flexible rate a month ahead?", "output": "No, a flexible rate can be cancelled free of charge up to 14 days before arrival."}
+{"instruction": "How do I know if my rate includes breakfast?", "output": "Check the rate name. If it says 'room only' or 'without breakfast', breakfast is not included. Otherwise it is included."}
+{"instruction": "How much is breakfast per person?", "output": "If your rate doesn't include it, breakfast costs €15 per person."}
+{"instruction": "breakfast not in my rate, how much to add it?", "output": "You can add breakfast for €15 per person."}
+{"instruction": "What does it cost for 4 people to have breakfast one morning?", "output": "It would be €60, as breakfast costs €15 per person."}
+{"instruction": "Is breakfast included in the default rate?", "output": "Yes, the 'default' rate is our flexible rate with breakfast included."}
+{"instruction": "What's the 'default' rate?", "output": "It is the hotel's base rate: flexible, with breakfast included."}
+{"instruction": "how do i book a room", "output": "You can book on our online booking engine: www.savallvalldemossa.es/bookings"}
+{"instruction": "Can I make a reservation through you?", "output": "I can't create reservations, but I can check availability and prices. To book, please go to www.savallvalldemossa.es/bookings"}
+{"instruction": "Where's the link to book?", "output": "Here it is: www.savallvalldemossa.es/bookings"}
+{"instruction": "Can you hold a room for me?", "output": "I'm sorry, I can't create or hold reservations. You can book at www.savallvalldemossa.es/bookings"}
+{"instruction": "Is it better to book direct on your website?", "output": "You can book directly on our booking engine at www.savallvalldemossa.es/bookings"}
+{"instruction": "What is Chekin?", "output": "Chekin is our online check-in provider. It emails upcoming guests to ask for their details."}
+{"instruction": "Is the Chekin email a scam?", "output": "No, Chekin is our online check-in provider. It emails all our upcoming guests to ask for their details."}
+{"instruction": "Do I need to fill in the online check-in?", "output": "Yes, please complete your details in the email from Chekin, our online check-in provider. Your room instructions will then appear on the reception tablet."}
+{"instruction": "When do I get my room instructions?", "output": "Once you complete your details with Chekin, the instructions for your room are shown on the reception tablet."}
+{"instruction": "Can I bring my pet?", "output": "Yes, pets are allowed. There is a one-time cleaning fee of €25 per room."}
+{"instruction": "dog friendly hotel?", "output": "Yes, we are pet-friendly. A one-time €25 cleaning fee applies per room."}
+{"instruction": "How much do you charge for a cat?", "output": "Pets have a one-time cleaning fee of €25 per room."}
+{"instruction": "Is the pet fee charged every night?", "output": "No, it is a one-time charge of €25 per room."}
+{"instruction": "We have a big dog. Is that ok?", "output": "Yes, pets are allowed. There is a one-time cleaning fee of €25 per room."}
+{"instruction": "Can we check in at 11 pm?", "output": "Yes. There is no check-in limit: after staff leave, you can check in with the tablet at reception."}
+{"instruction": "Is there a latest arrival time?", "output": "No, there isn't. Check-in starts at 14:00, and after staff leave you can use the self check-in tablet at reception."}
+{"instruction": "We arrive at 9 at night, will someone be there?", "output": "Staff usually finish between 14:00 and 15:00, so you would check in with the tablet at reception. Our 24h support is available by WhatsApp or phone."}
+{"instruction": "Is there a night receptionist?", "output": "No, the hotel is not staffed 24 hours. 24h support is available by WhatsApp or phone call."}
+{"instruction": "Who can I call in the middle of the night?", "output": "You can contact our 24h support by WhatsApp or phone call."}
+{"instruction": "What hours is reception staffed?", "output": "Staff arrive at 08:00 and usually finish between 14:00 and 15:00."}
+{"instruction": "When do the staff leave for the day?", "output": "Staff usually finish work between 14:00 and 15:00."}
+{"instruction": "Check in time?", "output": "Check-in is from 14:00."}
+{"instruction": "check out time pls", "output": "Check-out is until 12:00."}
+{"instruction": "Do you serve dinner?", "output": "No, we only serve breakfast. Lunch and dinner are not available at the hotel."}
+{"instruction": "brekfast time?", "output": "Breakfast is served from 09:00 to 11:00."}
+{"instruction": "Where do the breakfast eggs come from?", "output": "The eggs come from our finca."}
+{"instruction": "Where can I get a drink in the evening?", "output": "At the honesty bar at reception, where you can serve yourself soft drinks, long drinks, wines and coffees."}
+{"instruction": "What are the names of all your rooms?", "output": "We have 9 rooms: Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "room names?", "output": "Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "I've heard your rooms are named after flowers. Which ones?", "output": "That's right! They are Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "Could you list the rooms and their categories?", "output": "Standard Double: Geranio, Amapola and Margarita. Superior Double with Terrace: Salvia, Rosa and Lavanda. Bungalow with Patio: Dahlia and Bouganvillea. Junior Suite: Orquidea."}
+{"instruction": "Which room names belong to which category?", "output": "Geranio, Amapola and Margarita are Standard Doubles; Salvia, Rosa and Lavanda are Superior Doubles with Terrace; Dahlia and Bouganvillea are Bungalows with Patio; and Orquidea is the Junior Suite."}
+{"instruction": "My friend stayed in a room with a flower name. What rooms do you have?", "output": "All our rooms have flower names: Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "Give me the full list of rooms please", "output": "Sure: Geranio, Amapola and Margarita (Standard Double), Salvia, Rosa and Lavanda (Superior Double with Terrace), Dahlia and Bouganvillea (Bungalow with Patio), and Orquidea (Junior Suite)."}
+{"instruction": "How are the rooms called at Sa Vall?", "output": "Our rooms are called Geranio, Amapola, Margarita, Salvia, Rosa, Lavanda, Dahlia, Bouganvillea and Orquidea."}
+{"instruction": "Is there a room called Rosa?", "output": "Yes, Rosa is one of our Superior Doubles with Terrace. It has a bathtub."}
+{"instruction": "Do you have a room named Margarita?", "output": "Yes, Margarita is a Standard Double with a shower."}
+{"instruction": "Is Orquidea a room at your hotel?", "output": "Yes, Orquidea is our Junior Suite."}
+{"instruction": "Which room is Dahlia?", "output": "Dahlia is one of our two Bungalows with Patio. It has a shower."}
+{"instruction": "What kind of room is Geranio?", "output": "Geranio is a Standard Double with a bathtub. Standard rooms have no private terrace or patio."}
+{"instruction": "Tell me about Amapola", "output": "Amapola is a Standard Double with a bathtub. It has no private terrace or patio."}
+{"instruction": "What category is Rosa in?", "output": "Rosa is a Superior Double with Terrace: it has a private terrace, a bathtub, better views and soundproofing."}
+{"instruction": "Describe the Lavanda room", "output": "Lavanda is a Superior Double with Terrace. It has a private terrace and a shower, and it is bigger than the Standard rooms, with better views and soundproofing."}
+{"instruction": "What is Bouganvillea like?", "output": "Bouganvillea is a Bungalow with Patio, with a private patio or reserved space and a bathtub."}
+{"instruction": "Is Salvia a Standard or a Superior?", "output": "Salvia is a Superior Double with Terrace. It has a bathtub."}
+{"instruction": "Does Margarita have a terrace?", "output": "No, Margarita is a Standard Double, and the Standard rooms have no private terrace or patio."}
+{"instruction": "Does Lavanda have a terrace?", "output": "Yes, Lavanda is a Superior Double with a private terrace."}
+{"instruction": "Is Dahlia soundproofed?", "output": "Yes, Dahlia is a Bungalow, and the Bungalows are soundproofed."}
+{"instruction": "Is Amapola soundproof?", "output": "Amapola is a Standard Double. The soundproofed rooms are the Superior Doubles, the Bungalows and the Junior Suite."}
+{"instruction": "Does Bouganvillea have a patio?", "output": "Yes, Bouganvillea is a Bungalow with a private patio or reserved space."}
+{"instruction": "Is Geranio bigger than Salvia?", "output": "No. Geranio is a Standard Double, and Salvia, a Superior Double, is bigger, with better views and soundproofing."}
+{"instruction": "Does Rosa have a shower or a bathtub?", "output": "Rosa has a bathtub."}
+{"instruction": "Which category has the most rooms?", "output": "The Standard Double and the Superior Double with Terrace have 3 rooms each. There are 2 Bungalows and 1 Junior Suite."}
+{"instruction": "How many Superior Doubles do you have?", "output": "We have 3 Superior Doubles with Terrace: Salvia, Rosa and Lavanda."}
+{"instruction": "Is there only one Junior Suite?", "output": "Yes, we have just one Junior Suite, Orquidea."}
+{"instruction": "how many of each room type?", "output": "3 Standard Doubles, 3 Superior Doubles with Terrace, 2 Bungalows with Patio and 1 Junior Suite."}
+{"instruction": "How is the hotel split into room types?", "output": "Our 9 rooms are 3 Standard Doubles, 3 Superior Doubles with Terrace, 2 Bungalows with Patio and 1 Junior Suite."}
+{"instruction": "What room types can I book?", "output": "There are 4 room types: Standard Double, Superior Double with Terrace, Bungalow with Patio and Junior Suite."}
+{"instruction": "what categories of room are there", "output": "We have 4 categories: Standard Double, Superior Double with Terrace, Bungalow with Patio and Junior Suite."}
+{"instruction": "Do you only have double rooms?", "output": "Our 4 categories are Standard Double, Superior Double with Terrace, Bungalow with Patio and Junior Suite. Every room is for 2 guests and can take a third on an extra bed."}
+{"instruction": "What room options does Sa Vall offer?", "output": "Sa Vall offers 4 room categories: Standard Double, Superior Double with Terrace, Bungalow with Patio and the Junior Suite."}
+{"instruction": "Which is your most basic category and which is your best?", "output": "The Standard Double is the most basic, and the Junior Suite, Orquidea, is our top room. In between are the Superior Doubles with Terrace and the Bungalows with Patio."}
+{"instruction": "Do you have suites?", "output": "We have one Junior Suite, Orquidea. Our other categories are Standard Double, Superior Double with Terrace and Bungalow with Patio."}
+{"instruction": "Besides standard rooms, what else do you have?", "output": "Besides the Standard Doubles, we have Superior Doubles with Terrace, Bungalows with Patio and a Junior Suite."}
+{"instruction": "Is the Junior Suite in a separate building?", "output": "Yes, the Junior Suite, Orquidea, is separated from the main building."}
+{"instruction": "We want maximum privacy. Which room is most private?", "output": "The Junior Suite, Orquidea, is separated from the main building and has its own terrace and patio."}
+{"instruction": "Is Orquidea away from the other rooms?", "output": "Yes, Orquidea is separated from the main building."}
+{"instruction": "Where is the Junior Suite located?", "output": "The Junior Suite is separated from the main building of the manor house."}
+{"instruction": "Does the Junior Suite share a wall with other rooms?", "output": "The Junior Suite is separated from the main building, so it is our most private room."}
+{"instruction": "Which room is detached from the house?", "output": "Orquidea, our Junior Suite, is separated from the main building."}
+{"instruction": "Is the suite inside the manor house?", "output": "No, the Junior Suite is separated from the main building."}
+{"instruction": "Which room would give a couple the most seclusion?", "output": "The Junior Suite, Orquidea: it is separated from the main building and has a terrace and a patio."}
+{"instruction": "Are the Bungalows bigger than the Standard rooms?", "output": "Yes, the Bungalows are bigger than the Standard rooms, with better views and soundproofing."}
+{"instruction": "Which room categories have better views?", "output": "The Superior Doubles, the Bungalows and the Junior Suite have better views than the Standard Doubles."}
+{"instruction": "Are the Standard rooms small?", "output": "They are our most basic rooms. The Superior Doubles, the Bungalows and the Junior Suite are bigger, with better views and soundproofing."}
+{"instruction": "Is the Junior Suite soundproofed?", "output": "Yes, the Junior Suite is soundproofed, and it is bigger than the Standard rooms with better views."}
+{"instruction": "How far is reception from where we park?", "output": "Reception is just a few steps from the private parking."}
+{"instruction": "is reception close to the parking", "output": "Yes, very close: reception is a few steps from 'Sa Vall Private Parking'."}
+{"instruction": "Do we need to walk far with our luggage after parking?", "output": "No, reception is just a few steps from where you park."}
+{"instruction": "Where is reception when we arrive by car?", "output": "When you arrive at 'Sa Vall Private Parking', reception is only a few steps away."}
+{"instruction": "Is the parking next to the hotel?", "output": "Yes, from the private parking, reception is a few steps away."}
+{"instruction": "Can I park close to reception?", "output": "Yes, the private parking is just a few steps from reception."}
+{"instruction": "Is it a long walk from the car park to the rooms?", "output": "No, reception is a few steps from the private parking."}
+{"instruction": "After parking, where do I go?", "output": "Reception is a few steps from the parking. If staff have left, you can check in with the tablet at reception."}
+{"instruction": "How many people can stay at Sa Vall at once?", "output": "Up to 27 people: 9 rooms for 2 guests each, and every room can add a third guest on an extra bed."}
+{"instruction": "What's the maximum capacity of the hotel?", "output": "The hotel can host up to 27 guests, using an extra bed in each of the 9 rooms."}
+{"instruction": "We're a group of 25. Can we all stay?", "output": "Yes. With 9 rooms for 2 guests each and an extra bed in each room, the hotel can host up to 27 people."}
+{"instruction": "Can 30 people stay at the hotel?", "output": "No, the maximum is 27 people: 9 rooms for 2 guests plus a third guest on an extra bed in each."}
+{"instruction": "how many guests fit in the whole hotel", "output": "Up to 27 guests, if every room has an extra bed. Without extra beds, 18."}
+{"instruction": "We're planning a retreat for 20 people. Do you have enough beds?", "output": "Yes. The 9 rooms sleep 18 people, and with extra beds up to 27."}
+{"instruction": "How many guests can the hotel take without extra beds?", "output": "18 guests: 9 rooms for 2 guests each. With an extra bed in every room, up to 27."}
+{"instruction": "Is Sa Vall big enough for a wedding party of 60 guests to sleep?", "output": "No, the hotel can sleep up to 27 people in its 9 rooms, using extra beds."}
+{"instruction": "Could a family reunion of 27 people stay together?", "output": "Yes, 27 is our maximum: all 9 rooms with an extra bed in each."}
+{"instruction": "What's the most people you can accommodate?", "output": "Up to 27 people across our 9 rooms, with an extra bed in each room."}
+{"instruction": "How much to rent the whole hotel per night?", "output": "In high season, booking all 9 rooms costs between €2700 and €3000 per night."}
+{"instruction": "Can we take over all of Sa Vall for a wedding weekend? What's the price?", "output": "Yes, you can book all 9 rooms. In high season it costs between €2700 and €3000 per night."}
+{"instruction": "Do you do exclusive hire of the property?", "output": "Yes, you can book all 9 rooms. The high-season price is between €2700 and €3000 per night."}
+{"instruction": "price for all 9 rooms in summer", "output": "Between €2700 and €3000 per night in high season."}
+{"instruction": "Is renting the full hotel cheaper in winter?", "output": "I only have the high-season price, between €2700 and €3000 per night for all 9 rooms. Please contact the front desk for other dates."}
+{"instruction": "How much would a private hire of the hotel for 3 nights in July cost?", "output": "In high season the whole hotel costs between €2700 and €3000 per night, so between €8100 and €9000 for 3 nights."}
+{"instruction": "We want the hotel just for our group. Is that possible?", "output": "Yes, you can book all 9 rooms. In high season the price is between €2700 and €3000 per night."}
+{"instruction": "What's the price range to buy out the hotel?", "output": "Between €2700 and €3000 per night in high season, for all 9 rooms."}
+{"instruction": "What does a non-refundable rate mean?", "output": "With a non-refundable rate, no refund is possible if you cancel, and the full amount may be charged at any time after booking."}
+{"instruction": "Can I cancel a non-refundable booking for free?", "output": "No, a non-refundable booking cannot be refunded if you cancel."}
+{"instruction": "when do you charge non refundable bookings", "output": "The full amount of a non-refundable booking may be charged at any time after the booking is made."}
+{"instruction": "Is the non-refundable rate charged straight away?", "output": "It may be: with a non-refundable rate, the full amount can be charged at any time after booking."}
+{"instruction": "If I book non-refundable and get sick, do I lose the money?", "output": "Yes, I'm afraid: a non-refundable rate allows no refund if you cancel."}
+{"instruction": "Can I change a non-refundable booking to get my money back?", "output": "No, non-refundable bookings are not refunded if cancelled."}
+{"instruction": "Why is the non-refundable rate cheaper?", "output": "Because it has no refund if you cancel, and the full amount may be charged at any time after booking. The flexible rate can be cancelled free up to 14 days before arrival."}
+{"instruction": "How do I find out which cancellation policy my booking has?", "output": "Look at the rate name, usually shown in your confirmation email. If it includes 'non-refundable', the booking is non-refundable; otherwise it is flexible."}
+{"instruction": "Where can I see if my rate is flexible?", "output": "In the rate name, usually shown in the booking confirmation email. Without the tag 'non-refundable', the rate is flexible."}
+{"instruction": "how do i know if breakfast is in my rate", "output": "Check your rate name. If it says 'room only' or 'without breakfast', breakfast is not included; otherwise it is."}
+{"instruction": "My confirmation email shows a rate name. What does it tell me?", "output": "The rate name tells you the policies: 'non-refundable' means no refund, otherwise it is flexible; 'room only' or 'without breakfast' means breakfast is not included."}
+{"instruction": "The rate says 'Non-refundable - Room only'. What does that mean?", "output": "It means the booking is non-refundable and breakfast is not included. You can add breakfast for €15 per person."}
+{"instruction": "My rate is called 'Free Cancellation Until 14 days prior to arrival - Room Only'. Is breakfast included?", "output": "No, 'Room Only' means breakfast is not included. You can add it for €15 per person. The rate is flexible: free cancellation up to 14 days before arrival."}
+{"instruction": "If my rate name doesn't say non-refundable, what policy applies?", "output": "Then it is a flexible rate: free cancellation up to 14 days before arrival, and a 50% fee after that."}
+{"instruction": "Which word in the rate name means I can't get a refund?", "output": "The tag 'non-refundable'. If it appears in the rate name, the booking can't be refunded."}
+{"instruction": "Which tags in the rate name mean no breakfast?", "output": "'Room only' or 'without breakfast'. If neither appears, breakfast is included."}
+{"instruction": "How do I read my rate name?", "output": "Look for two things: 'non-refundable' means no refund (otherwise it's flexible), and 'room only' or 'without breakfast' means no breakfast (otherwise it's included)."}
+{"instruction": "What is your base rate?", "output": "Our base rate is called 'default': a flexible rate with breakfast included."}
+{"instruction": "Is the default rate refundable?", "output": "Yes, the 'default' rate is flexible: free cancellation up to 14 days before arrival. It includes breakfast."}
+{"instruction": "Does the default rate include breakfast?", "output": "Yes, the 'default' rate includes breakfast and is flexible."}
+{"instruction": "My booking says rate 'default'. What do I get?", "output": "The 'default' rate is our base rate: flexible, with breakfast included."}
+{"instruction": "what's included in the standard rate", "output": "Our base rate, called 'default', is a flexible rate with breakfast included."}
+{"instruction": "Can I cancel the default rate?", "output": "Yes, the 'default' rate is flexible: you can cancel free of charge up to 14 days before arrival, and a 50% fee applies after that."}
+{"instruction": "Is breakfast extra on the default rate?", "output": "No, breakfast is included in the 'default' rate."}
+{"instruction": "What kind of rate is 'default'?", "output": "It is the hotel's base rate: flexible and with breakfast included."}
+{"instruction": "Default rate or room only, which includes breakfast?", "output": "The 'default' rate includes breakfast. A room-only rate doesn't; breakfast can be added for €15 per person."}
+{"instruction": "Is there a latest check-in time?", "output": "No, there is no check-in limit. After staff leave, you can check in using the tablet at reception."}
+{"instruction": "Can we arrive at 2 in the morning?", "output": "Yes, there is no check-in time limit. Use the self check-in tablet at reception, and contact our 24h support if you need help."}
+{"instruction": "Until what time can we check in?", "output": "There is no limit. Check-in starts at 14:00, and after staff leave you can use the self check-in tablet at reception."}
+{"instruction": "our flight is delayed and we'll arrive around midnight, is that ok?", "output": "Yes, that's fine. There is no check-in time limit; you can check in with the tablet at reception."}
+{"instruction": "Is it a problem if we arrive very late?", "output": "Not at all. There is no check-in limit, and the self check-in tablet at reception is available after staff leave."}
+{"instruction": "Do we need to arrive before a certain hour?", "output": "No, there is no check-in limit. Check-in starts at 14:00, and you can arrive as late as you need."}
+{"instruction": "Can we check in at 11:30 pm?", "output": "Yes. There is no check-in time limit; after staff leave, use the tablet at reception."}
+{"instruction": "Is late check-in possible?", "output": "Yes, there is no check-in limit. You can check in with the self check-in tablet at reception after staff leave."}
+{"instruction": "Our ferry arrives at 1 am. Can we still get into our room?", "output": "Yes, there is no check-in limit. Check in using the tablet at reception, and our 24h support is available by WhatsApp or phone."}
+{"instruction": "What's the latest time we can arrive on our first night?", "output": "There is no latest time: you can check in at any hour after 14:00 using the tablet at reception."}
+{"instruction": "Do you have tennis courts?", "output": "No, we don't have tennis courts or any other sports courts."}
+{"instruction": "Can the kids play basketball?", "output": "There are no sports courts at the hotel, but the kids can enjoy the pool and the extensive grounds."}
+{"instruction": "Is there a padel court at Sa Vall?", "output": "No, Sa Vall has no padel court or other sports courts."}
+{"instruction": "Are there any sports facilities?", "output": "There are no sports courts. Guests can enjoy the pool and the extensive grounds."}
+{"instruction": "Do you have a squash court?", "output": "No, the hotel has no sports courts."}
+{"instruction": "Can we play volleyball at the hotel?", "output": "There is no sports court for volleyball or other sports, but there are extensive grounds and a pool."}
+{"instruction": "any courts for sport?", "output": "No, there are no sports courts at the hotel."}
+{"instruction": "We'd like to play tennis during our stay. Is that possible at the hotel?", "output": "Not at the hotel, I'm afraid: there are no sports courts."}
+{"instruction": "Is there a football field?", "output": "No, there is no football pitch or other sports court."}
+{"instruction": "How much is breakfast if I didn't book it?", "output": "You can add breakfast for €15 per person."}
+{"instruction": "What do you charge for breakfast?", "output": "Breakfast costs €15 per person if your rate doesn't include it."}
+{"instruction": "breakfast cost for 2 people?", "output": "€30 in total, as breakfast costs €15 per person."}
+{"instruction": "How much would breakfast be for 3 of us for 2 mornings?", "output": "€90 in total: €15 per person per breakfast, for 6 breakfasts."}
+{"instruction": "Is breakfast expensive if it's not in my rate?", "output": "It costs €15 per person."}
+{"instruction": "Breakfast price per head?", "output": "€15 per person."}
+{"instruction": "How much is breakfast for one adult for 4 days?", "output": "€60 in total: €15 per person each morning."}
+{"instruction": "Do you have a microwave?", "output": "Yes, there is a microwave at the honesty bar, at reception."}
+{"instruction": "Can I make a cup of tea somewhere?", "output": "Yes, there is a kettle at the honesty bar in reception."}
+{"instruction": "Is there ice available?", "output": "Yes, there is an ice freezer at the honesty bar at reception."}
+{"instruction": "Where can I heat up my baby's food?", "output": "Use the microwave at the honesty bar, located at reception."}
+{"instruction": "We'd like to have a gin and tonic with ice. Is there ice?", "output": "Yes, the honesty bar at reception has long drinks and an ice freezer."}
+{"instruction": "Is there a kettle for guests?", "output": "Yes, guests can use the kettle at the honesty bar in reception."}
+{"instruction": "Any appliances guests can use?", "output": "At the honesty bar in reception there is a microwave, a kettle and an ice freezer."}
+{"instruction": "Can I warm up leftovers?", "output": "Yes, there is a microwave at the honesty bar at reception."}
+{"instruction": "What rate options are there for meals?", "output": "You can book Room Only or Breakfast Included."}
+{"instruction": "Can I book without breakfast?", "output": "Yes, you can choose a room-only rate. Breakfast can then be added for €15 per person."}
+{"instruction": "Is there a rate with breakfast included?", "output": "Yes, you can book with breakfast included, like our 'default' rate."}
+{"instruction": "Do you have half board?", "output": "No, our meal options are Room Only or Breakfast Included. Lunch and dinner are not served."}
+{"instruction": "Room only vs breakfast included, what's the difference?", "output": "Room only doesn't include breakfast (you can add it for €15 per person); breakfast included covers breakfast, served from 09:00 to 11:00."}
+{"instruction": "Can we cancel our flexible booking for free?", "output": "Yes, a flexible booking can be cancelled free of charge up to 14 days before arrival. After that there is a 50% fee."}
+{"instruction": "What if I cancel a flexible booking the day before arrival?", "output": "Less than 14 days before arrival, the cancellation fee on a flexible rate is 50%."}
+{"instruction": "Flexible rate: how many days before arrival is cancellation free?", "output": "Up to 14 days before arrival."}
+{"instruction": "Is there any fee to cancel 2 weeks before arrival on a flexible rate?", "output": "Cancelling a flexible rate up to 14 days before arrival is free of charge."}
+{"instruction": "How much do I pay if I cancel a flexible booking 5 days before?", "output": "A 50% cancellation fee, because it is less than 14 days before arrival."}
+{"instruction": "What's the free cancellation period?", "output": "With a flexible rate, you can cancel free of charge up to 14 days before arrival."}
+{"instruction": "Are the Superior rooms worth it?", "output": "They have a private terrace, are bigger than the Standard rooms, have better views and are soundproofed."}
+{"instruction": "Which rooms are larger?", "output": "The Superior Doubles, the Bungalows and the Junior Suite are bigger than the Standard Doubles."}
+{"instruction": "I want a quiet room with a view. What do you suggest?", "output": "A Superior Double, a Bungalow or the Junior Suite: they are soundproofed and have better views than the Standard rooms."}
+{"instruction": "Can I get a packed breakfast?", "output": "Yes, if you need to eat before 09:00 you can request a breakfast pack to go the day before."}
+{"instruction": "We leave at 7, can we have something to eat?", "output": "Breakfast starts at 09:00, but you can request a breakfast pack to go the day before."}
+{"instruction": "When do I have to order the takeaway breakfast?", "output": "The breakfast pack to go must be requested the day before."}
+{"instruction": "Can I eat before 9?", "output": "Breakfast is served from 09:00, but you can request a breakfast pack to go the day before if you need to eat earlier."}
+{"instruction": "Who sends the online check-in email?", "output": "Chekin, our online check-in provider. It emails all upcoming guests."}
+{"instruction": "What do I do with the Chekin email?", "output": "Fill in your details. Once you do, your room instructions will be shown on the reception tablet."}
+{"instruction": "Is Chekin safe to give my passport details to?", "output": "Chekin is our official online check-in provider, which asks all upcoming guests for their details."}
+{"instruction": "Can 3 people share a room?", "output": "Yes, rooms are for 2 guests and each can host a third guest on an extra bed."}
+{"instruction": "How many people per room?", "output": "2 guests per room, plus a third on an extra bed if needed."}
+{"instruction": "We're a family of 4. One room or two?", "output": "Rooms are for 2 guests with space for a third on an extra bed, so a family of 4 needs two rooms."}
+{"instruction": "Can I book directly with you?", "output": "Yes, on our booking engine: www.savallvalldemossa.es/bookings"}
+{"instruction": "Where do I book a room?", "output": "At www.savallvalldemossa.es/bookings. I can also check availability and prices for you."}
+{"instruction": "Is there a website to make reservations?", "output": "Yes, our booking engine is www.savallvalldemossa.es/bookings"}
+{"instruction": "Is the shuttle free?", "output": "No, the airport shuttle has an extra cost of €50."}
+{"instruction": "Can you arrange a pick-up from Palma airport?", "output": "Yes, you can request our airport shuttle for €50 extra."}
+{"instruction": "Hi there", "output": "Hi! Welcome to Sa Vall. How can I help you?"}
+{"instruction": "Good morning!", "output": "Good morning! How can I help you with your stay at Sa Vall?"}
+{"instruction": "thank you so much", "output": "You're very welcome! Is there anything else I can help you with?"}
+{"instruction": "ok thanks bye", "output": "Goodbye, and thank you for contacting Sa Vall!"}
+{"instruction": "Are you a robot?", "output": "I'm Sa Vall's virtual assistant. If you prefer to talk to a person, our 24h support is available by WhatsApp or phone."}
+{"instruction": "That's great, thanks for the help", "output": "My pleasure! Enjoy your stay at Sa Vall."}
+{"instruction": "Do you have internet?", "output": "I don't have information about the internet connection. The front desk will be able to tell you."}
+{"instruction": "Is the wifi fast enough to work remotely?", "output": "I can't confirm the Wi-Fi speed, I'm afraid. Please ask the front desk."}
+{"instruction": "Are the rooms heated in winter?", "output": "I don't have details about heating. Please check with the front desk."}
+{"instruction": "Will it be too hot in the room in August? Is there air con?", "output": "I'm not able to confirm whether the rooms have air conditioning. The front desk can tell you."}
+{"instruction": "Do you provide towels for the pool?", "output": "Yes, there is a pool, but I don't know whether pool towels are provided. Please ask the front desk."}
+{"instruction": "Are there sunbeds by the pool?", "output": "Yes, we have a pool, but I don't have details about sunbeds. The front desk can help you with that."}
+{"instruction": "How deep is the pool?", "output": "Yes, the hotel has a pool, but I don't know its depth. Please ask the front desk."}
+{"instruction": "Is there a lifeguard at the pool?", "output": "Yes, there is a pool, but I don't have information about lifeguards. Please check with the front desk."}
+{"instruction": "Are bathrobes and slippers provided?", "output": "I'm not sure about bathrobes and slippers. The front desk will be happy to tell you."}
+{"instruction": "Do the rooms have shampoo and toiletries?", "output": "I don't have information about toiletries. Please ask the front desk."}
+{"instruction": "Is there room service?", "output": "I can't confirm room service. We serve breakfast from 09:00 to 11:00; for anything else, please ask the front desk."}
+{"instruction": "Can I get my clothes washed?", "output": "I don't have information about a laundry service. The front desk can help you."}
+{"instruction": "Is there an iron I can borrow?", "output": "I'm not sure whether an iron is available. Please ask the front desk."}
+{"instruction": "Do the rooms have a TV?", "output": "I don't have details about TVs in the rooms. The front desk will know."}
+{"instruction": "Is there a fridge in the room?", "output": "I can't confirm whether the rooms have a fridge. There is an ice freezer at the honesty bar; for in-room fridges, please ask the front desk."}
+{"instruction": "Is there a coffee machine in the room?", "output": "There is coffee and a kettle at the honesty bar in reception, but I don't have information about coffee machines in the rooms. Please ask the front desk."}
+{"instruction": "Do you have a fitness room?", "output": "I don't have information about a fitness room. Please contact the front desk."}
+{"instruction": "Can I book a spa treatment at the hotel?", "output": "I'm not able to tell you about spa treatments. The front desk will be glad to help."}
+{"instruction": "Do you have a high chair for our toddler?", "output": "I'm not sure whether a high chair is available. Please ask the front desk."}
+{"instruction": "Is there step-free access to the rooms?", "output": "I don't have details about step-free access. Please contact the front desk so they can advise you."}
+{"instruction": "Can you rent us a car?", "output": "I don't have information about car rental. The front desk may be able to help."}
+{"instruction": "Do you organise excursions around the island?", "output": "I don't have information about excursions. Please ask the front desk for suggestions."}
+{"instruction": "Can you recommend a restaurant for dinner in Valldemossa?", "output": "I'm afraid I can't recommend restaurants. The front desk will be happy to give you some tips."}
+{"instruction": "What's the number for a taxi?", "output": "I don't have a taxi number. Please ask the front desk. If you need to get to or from the airport, we offer a shuttle for €50."}
+{"instruction": "How far is the nearest beach?", "output": "I don't have the distance to the beach. The front desk can give you directions."}
+{"instruction": "How long does it take to drive to Palma?", "output": "I can't tell you the exact driving time to Palma. Please check with the front desk."}
+{"instruction": "Is there a bus from Valldemossa to Palma?", "output": "I don't have bus timetables. The front desk can help you plan your trip."}
+{"instruction": "Do you have a meeting room for a small business event?", "output": "I don't have information about meeting rooms. Please contact the front desk."}
+{"instruction": "Can we leave our luggage after check-out?", "output": "I'm not sure about luggage storage after check-out. Please ask the front desk."}
+{"instruction": "How big is a Superior room in square metres?", "output": "I don't know the exact size, but the Superior Doubles are bigger than the Standard rooms. The front desk can give you the square metres."}
+{"instruction": "Do you take credit cards?", "output": "I don't have information about accepted payment methods. Please ask the front desk."}
+{"instruction": "Can I pay in cash?", "output": "I'm not sure about cash payments. The front desk will be able to tell you."}
+{"instruction": "Is there a security deposit at check-in?", "output": "I don't have information about deposits. Please check with the front desk."}
+{"instruction": "Is the hotel adults only?", "output": "I don't have information about age restrictions. Please contact the front desk."}
+{"instruction": "Can friends visit us in our room?", "output": "I'm not able to answer that. Please ask the front desk about visitors."}
+{"instruction": "Can we have a birthday party in the garden?", "output": "I don't have information about private parties. Please contact the front desk."}
+{"instruction": "Is there a barbecue we can use?", "output": "I'm not sure whether there is a barbecue for guests. Please ask the front desk."}
+{"instruction": "Can we use the kitchen to cook?", "output": "Only breakfast is served, and I don't have information about a guest kitchen. There is a microwave and a kettle at the honesty bar. For anything else, please ask the front desk."}
+{"instruction": "Is there a playground for children?", "output": "I don't have information about a playground, but there are extensive grounds with animals and a pool. The front desk can tell you more."}
+{"instruction": "Do you have a kids' club?", "output": "I'm not aware of a kids' club. Please ask the front desk."}
+{"instruction": "Do you provide a bed and bowls for dogs?", "output": "Pets are allowed for a one-time €25 cleaning fee per room, but I don't know whether dog beds or bowls are provided. Please ask the front desk."}
+{"instruction": "Can you suggest hiking routes nearby?", "output": "I can't recommend hiking routes, I'm afraid. The front desk will be happy to suggest some."}
+{"instruction": "Can you buy us tickets for the Valldemossa monastery?", "output": "I'm sorry, I can't buy tickets. The front desk may be able to give you information."}
+{"instruction": "Are there blackout curtains in the rooms?", "output": "I don't have details about curtains. Please ask the front desk."}
+{"instruction": "Can I get extra pillows?", "output": "I'm not sure about extra pillows. The front desk will be happy to help."}
+{"instruction": "Can you print my boarding pass?", "output": "I don't know whether printing is available. Please ask the front desk."}
+{"instruction": "Is there somewhere to store our bikes?", "output": "I don't have information about bike storage. Please contact the front desk."}
+{"instruction": "Are there mosquitoes in summer?", "output": "I can't tell you that, I'm afraid. The front desk will be able to advise you."}
+{"instruction": "Is the pool open in winter?", "output": "Yes, we have a pool, but I don't have information about its winter opening. Please ask the front desk."}
+{"instruction": "Can you lend us an umbrella?", "output": "I'm not sure whether umbrellas are available. Please ask the front desk."}
 {"instruction": "What are my check-in and check-out dates?", "output": "{\"tool\":\"get_reservation_details\",\"arguments\":{}}"}
 {"instruction": "When does my stay begin?", "output": "{\"tool\":\"get_reservation_details\",\"arguments\":{}}"}
 {"instruction": "Remind me what day I'm leaving, please.", "output": "{\"tool\":\"get_reservation_details\",\"arguments\":{}}"}

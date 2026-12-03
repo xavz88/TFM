@@ -4,7 +4,10 @@ Runs the real agent graph, local model, RAG index, and extra matcher against a s
 Cloudbeds (no network, no writes to real reservations) and checks every case automatically:
 tools called, required and forbidden answer content, and Cloudbeds writes (extras, notes).
 
-    python -m tests.evaluate_multi_intent [--case ID ...] [--output results.jsonl]
+    python -m tests.evaluate_multi_intent [--cases PATH ...] [--case ID ...] [--output results.jsonl]
+
+``--cases tests/fixtures/general_cases.json`` runs the general hotel questions (one fact each,
+with content checks), which measure the fine-tuned model's knowledge in the real graph.
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ from hotel_assistant.reservations.extras import ItemMatch
 from tests.evaluate_llm import EvaluationGraph, local_settings
 
 CASES_PATH = Path(__file__).parent / "fixtures" / "multi_intent_cases.json"
+GENERAL_CASES_PATH = Path(__file__).parent / "fixtures" / "general_cases.json"
 PHONE = "+34600000001"
 RESERVATION_ID = "3301413412637"
 LAST_NAME = "Garcia"
@@ -219,13 +223,20 @@ def check_case(
 
 def run() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--cases", type=Path, action="append", help=f"case file (default: {CASES_PATH.name})"
+    )
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
-    raw = json.loads(CASES_PATH.read_text(encoding="utf-8"))
+    raw = [
+        item
+        for path in args.cases or [CASES_PATH]
+        for item in json.loads(path.read_text(encoding="utf-8"))
+    ]
     cases = [MultiIntentCase.model_validate(item) for item in raw]
     if args.case:
         cases = [case for case in cases if case.id in set(args.case)]

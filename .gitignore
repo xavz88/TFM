@@ -16,9 +16,10 @@ models/
 .venv-rocm/
 deepseek-hotel-lora/
 deepseek-hotel-merged/
-qwen3.5-hotel-lora/
-qwen3.5-hotel-merged/
-finetuned-qwen3.5/
+# Versioned outputs (FT_MODEL_VERSION): qwen3.5-hotel-lora-v3/, ...
+qwen3.5-hotel-lora*/
+qwen3.5-hotel-merged*/
+finetuned-qwen3.5*/
 finetuned/
 llama.cpp/
 
