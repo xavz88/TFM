@@ -306,8 +306,14 @@ class ReservationFlowTests(unittest.TestCase):
             retriever=None,
             item_matcher=self.fake_matcher,
         )
+        # The LLM passes the identifiers it read in the message (FR-07).
         result = tools["manage_reservation_extra"].invoke(
-            {"request": "bottle of red wine", "quantity": 1}
+            {
+                "reservation_id": "R1",
+                "last_name": "Guest",
+                "request": "bottle of red wine",
+                "quantity": 1,
+            }
         )
         self.assertTrue(result["added"])
         self.assertTrue(self.database.is_verified(sid, "R1", time.time()))
@@ -389,7 +395,7 @@ class ReservationFlowTests(unittest.TestCase):
         self.assertNotIn("total", added)
         self.assertEqual(self.cloudbeds.added, [("R1", "624871", 1.0)])
 
-    def test_extra_tools_verify_guest_name_from_conversation_before_writing(self) -> None:
+    def test_extra_tools_verify_the_llm_provided_guest_name_before_writing(self) -> None:
         sid = self.session["session_id"]
         self.database.save_turn(
             sid,
@@ -411,8 +417,16 @@ class ReservationFlowTests(unittest.TestCase):
         self.assertEqual(catalog["items"], [
             {"item_id": "breakfast", "name": "Breakfast", "unit_price": 12.5}
         ])
+        with self.assertRaises(ToolExecutionError):
+            # No regex extraction from the conversation: without the name nothing is written.
+            tools["manage_reservation_extra"].invoke({"request": "surfboard rental", "quantity": 1})
         note = tools["manage_reservation_extra"].invoke(
-            {"request": "surfboard rental", "quantity": 1}
+            {
+                "reservation_id": "R1",
+                "last_name": "Guest",
+                "request": "surfboard rental",
+                "quantity": 1,
+            }
         )
         self.assertTrue(note["note_added"])
         self.assertTrue(self.database.is_verified(sid, "R1", time.time()))
@@ -439,7 +453,12 @@ class ReservationFlowTests(unittest.TestCase):
         )
         with self.assertRaises(ToolExecutionError):
             wrong_name_tools["manage_reservation_extra"].invoke(
-                {"item_id": "breakfast", "quantity": 1}
+                {
+                    "reservation_id": "R1",
+                    "last_name": "Intruder",
+                    "item_id": "breakfast",
+                    "quantity": 1,
+                }
             )
         self.assertEqual(self.cloudbeds.added, [])
 

@@ -10,8 +10,9 @@ GROUNDING_INSTRUCTION = (
 
 GUEST_CONTEXT_INSTRUCTION = (
     "Use the guest's full name or last name and reservation ID from the known "
-    "guest/reservation context or recent user messages when provided; do not ask for them "
-    "again or invent missing identifiers. "
+    "guest/reservation context or recent user messages when provided, passing them as the "
+    "tool's reservation_id and last_name arguments exactly as the guest wrote them; do not "
+    "ask for them again or invent missing identifiers. "
 )
 
 # Literal braces are doubled because the strings are embedded in prompt templates.

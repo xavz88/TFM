@@ -641,7 +641,7 @@ class AgentGraphTests(unittest.TestCase):
         self.assertEqual(response, "Your rate is flexible and does not include breakfast.")
         self.assertIn("final", str(runner.schemas[1]))
 
-    def test_prior_reservation_identifiers_are_included_in_model_context(self) -> None:
+    def test_prior_identifiers_reach_the_llm_through_history_not_regex_context(self) -> None:
         runner = FakeRunner(['{"final":"Please clarify."}'])
         history = [
             {"role": "user", "content": "My surname is Example and reservation is R123."},
@@ -657,9 +657,9 @@ class AgentGraphTests(unittest.TestCase):
         for prompt in runner.prompts:
             self.assertIn("Example", prompt)
             self.assertIn("R123", prompt)
-        self.assertIn("Known guest/reservation context", runner.prompts[0])
-        self.assertIn('"reservation_id": "R123"', runner.prompts[0])
-        self.assertIn('"guest_name": "Example"', runner.prompts[0])
+        # FR-07: the LLM reads the identifiers from the history; no regex pre-extraction.
+        self.assertIn("Known guest/reservation context:\nNone", runner.prompts[0])
+        self.assertNotIn('"guest_name": "Example"', runner.prompts[0])
 
     def test_tools_context_is_attached_to_prompt_even_without_history(self) -> None:
         runner = FakeRunner(['{"final":"Here are your details."}'])
@@ -1379,8 +1379,10 @@ class AgentGraphTests(unittest.TestCase):
             reply = run_turn(
                 "I want to add a bottle of wine to my reservation",
                 [
+                    # The LLM takes the identifiers from the earlier message (FR-07).
                     '{"tool":"manage_reservation_extra","arguments":'
-                    '{"request":"bottle of wine","quantity":1}}',
+                    '{"reservation_id":"3301413412637","last_name":"Tschampa",'
+                    '"request":"bottle of wine","quantity":1}}',
                     '{"requests":[{"request":"add wine","type":'
                     '"add_extra"}],'
                     '"final":"I\'ve added a bottle of RED WINE to your reservation."}',

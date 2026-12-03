@@ -37,7 +37,7 @@ class GetReservationArgs(BaseModel):
     reservation_id: str | None = None
     last_name: str | None = Field(
         default=None,
-        description="Primary guest's full name or last name.",
+        description="Primary guest's name as the guest wrote it (full name or last name).",
     )
 
     @field_validator("reservation_id", mode="before")

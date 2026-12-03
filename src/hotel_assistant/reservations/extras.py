@@ -48,6 +48,10 @@ def item_identifier(item: dict[str, Any]) -> str:
 
 class AddExtraArgs(BaseModel):
     reservation_id: str | None = None
+    last_name: str | None = Field(
+        default=None,
+        description="Primary guest's name as the guest wrote it (full name or last name).",
+    )
     request: str | None = Field(
         default=None,
         description="What the guest asked for in their own words, without the quantity "

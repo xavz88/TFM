@@ -111,6 +111,8 @@ Before disclosing personal reservation details or modifying a booking in Cloudbe
   * **When** a guest's identity is successfully verified, the system shall persist the verified status for 24 hours before requiring re-verification.
   * **If** the normalized phone number matches multiple active or upcoming reservations, **then** the system shall display non-sensitive identifiers (reservation IDs and check-in dates) so the guest can select which reservation to manage.
   * **If** the normalized phone number does not match any reservation, **then** the system shall explicitly request the reservation ID and the primary guest's last name or email address before invoking reservation data tools.
+  * **When** the guest gives a reservation ID or name in the conversation, the main LLM shall extract them and pass them as the reservation tools' `reservation_id` and `last_name` arguments. The system shall not extract identifiers from messages with regular expressions or other rule-based parsing.
+  * **When** checking a provided name, the system shall compare it with the primary guest's first and last name from the Cloudbeds response, ignoring case, accents and extra spaces. The name matches when every word provided is part of the registered name and at least one of them is part of the registered last name; omitted words are allowed (for example, "Rafael Sosa Gonzalez" or "Sosa" match "Rafael" / "Sosa Gonzalez Celis", while "Pedro Sosa" and "Rafael" alone do not).
   * **If** the provided credentials do not match any record in Cloudbeds, **then** the system shall deny access to reservation data and allow the user to retry.
 
 ### FR-08: Reservation Information Retrieval in Cloudbeds

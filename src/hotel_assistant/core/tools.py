@@ -8,7 +8,6 @@ from typing import Any
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel, Field
 
-from hotel_assistant.core.graph import extract_guest_identifiers
 from hotel_assistant.core.tool_registry import INTERNAL_ARGUMENT, ToolExecutionError, ToolSpec
 from hotel_assistant.persistence.database import Database
 from hotel_assistant.rag.retriever import RagRetriever
@@ -29,6 +28,14 @@ from hotel_assistant.reservations.identity import (
     GetItemsArgs,
     GetReservationArgs,
     IdentityService,
+)
+
+
+# FR-07: the LLM extracts the identifiers from the conversation; no regex extraction.
+_IDENTITY_ARGS = (
+    " Pass reservation_id and last_name (the primary guest's name exactly as the guest wrote "
+    "it, full or partial) from the current or earlier messages; omit them only when the "
+    "reservation is already in the known guest/reservation context."
 )
 
 
@@ -63,13 +70,13 @@ def build_tools(
                 "Get check-in/check-out dates, room_type (room category), room_name "
                 "(exact assigned room name or number), status, guest count, and balance "
                 "of a reservation."
+                + _IDENTITY_ARGS
             ),
             args_schema=GetReservationArgs,
             function=lambda reservation_id=None, last_name=None: _get_reservation(
                 database,
                 cloudbeds,
                 session_id,
-                current_message,
                 reservation_id,
                 last_name,
             ),
@@ -94,13 +101,13 @@ def build_tools(
                 "determine breakfast from rate_name/rateName and the official hotel policy. "
                 "Do not treat the balance as the answer to when payment is due. Do not use it "
                 "for general hotel breakfast hours or the list of available extras."
+                + _IDENTITY_ARGS
             ),
             args_schema=GetReservationArgs,
             function=lambda reservation_id=None, last_name=None: _get_reservation_rate_details(
                 database,
                 cloudbeds,
                 session_id,
-                current_message,
                 reservation_id,
                 last_name,
             ),
@@ -142,10 +149,11 @@ def build_tools(
             name="manage_reservation_extra",
             description=(
                 "Add an extra to the reservation. Pass the guest's request in their own words "
-                "(for example 'bottle of wine') and the quantity; if the quantity is missing assume that is 1."
+                "(for example 'bottle of wine') and the quantity; if the quantity is missing assume that is 1. "
                 "The system matches the request against the hotel catalog: when a match happens it adds the extra to the reservation, "
                 "and if nothing matches it saves a note on the reservation for the hotel to "
                 "confirm later."
+                + _IDENTITY_ARGS
             ),
             args_schema=AddExtraArgs,
             function=lambda **kwargs: _manage_extra(
@@ -189,40 +197,39 @@ def _verify_reservation(
     database: Database,
     cloudbeds: CloudbedsClient,
     session_id: str,
-    current_message: str,
     reservation_id: str | None,
     last_name: str | None,
     *,
     need_record: bool,
 ) -> tuple[str, dict[str, Any] | None]:
-    """Resolve the reservation and verify the guest's name against Cloudbeds' response."""
+    """Resolve the reservation and verify the guest's name against Cloudbeds' response.
+
+    The reservation ID and name are extracted by the LLM as tool arguments (FR-07); the only
+    other source is a reservation this session already verified."""
     now = time.time()
     verified = database.get_verified_reservations(session_id, now)
-    conversation_messages = database.recent_messages(session_id, 8) + [
-        {"role": "user", "content": current_message}
-    ]
-    extracted = extract_guest_identifiers(conversation_messages)
 
     resolved_id = (reservation_id or "").strip()
     if not resolved_id and verified:
         resolved_id = str(verified[0]["reservation_id"])
     if not resolved_id:
-        resolved_id = extracted.get("reservation_id", "")
-    if not resolved_id:
         raise ToolExecutionError("Please provide your reservation ID and last name.")
 
-    if not need_record and any(str(item["reservation_id"]) == resolved_id for item in verified):
+    already_verified = any(str(item["reservation_id"]) == resolved_id for item in verified)
+    if already_verified and not need_record:
         return resolved_id, None
 
     record = cloudbeds.get_reservation(resolved_id)
+    if already_verified:
+        # FR-07: the verification lasts 24 hours; the name is not checked again.
+        return resolved_id, record
 
     candidate_name = (last_name or "").strip()
-    if not candidate_name and verified:
-        candidate_name = str(verified[0].get("guest_name") or "").strip()
     if not candidate_name:
-        candidate_name = extracted.get("guest_name", "").strip()
-
-    if not candidate_name or not cloudbeds.matches_guest_name(record, candidate_name):
+        raise ToolExecutionError(
+            "Please provide the primary guest's full name or last name for this reservation."
+        )
+    if not cloudbeds.matches_guest_name(record, candidate_name):
         raise ToolExecutionError(
             "The guest name does not match this reservation. Please provide your full name or last name."
         )
@@ -241,7 +248,7 @@ def _manage_extra(
 ) -> dict[str, Any]:
     args = AddExtraArgs.model_validate(arguments)
     reservation_id, _ = _verify_reservation(
-        database, cloudbeds, session_id, current_message, args.reservation_id, None,
+        database, cloudbeds, session_id, args.reservation_id, args.last_name,
         need_record=False,
     )
     return extras.handle(
@@ -253,12 +260,11 @@ def _get_reservation(
     database: Database,
     cloudbeds: CloudbedsClient,
     session_id: str,
-    current_message: str,
     reservation_id: str | None,
     last_name: str | None,
 ) -> dict[str, Any]:
     resolved_id, record = _verify_reservation(
-        database, cloudbeds, session_id, current_message, reservation_id, last_name,
+        database, cloudbeds, session_id, reservation_id, last_name,
         need_record=True,
     )
     assert record is not None
@@ -327,12 +333,11 @@ def _get_reservation_rate_details(
     database: Database,
     cloudbeds: CloudbedsClient,
     session_id: str,
-    current_message: str,
     reservation_id: str | None,
     last_name: str | None,
 ) -> dict[str, Any]:
     resolved_id, _ = _verify_reservation(
-        database, cloudbeds, session_id, current_message, reservation_id, last_name,
+        database, cloudbeds, session_id, reservation_id, last_name,
         need_record=False,
     )
     record = cloudbeds.get_reservation_rate_details(resolved_id)

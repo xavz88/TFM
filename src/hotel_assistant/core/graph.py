@@ -88,41 +88,12 @@ _WRITE_CLAIM_RE = re.compile(
     r"(?:added|noted)\b|\b(?:I|we)(?:'ve|\s+have)\s+(?:now\s+)?(?:added|noted)\b",
     re.IGNORECASE,
 )
-_RESERVATION_ID_STOPWORDS = {
-    "is",
-    "es",
-    "the",
-    "my",
-    "mi",
-    "for",
-    "and",
-    "with",
-    "details",
-    "status",
-    "number",
-    "code",
-    "id",
-}
-_RESERVATION_ID_RE = re.compile(
-    r"\b(?:reservation(?:\s+(?:id|number|code))?|booking(?:\s+(?:id|number|code))?|"
-    r"id\s*reserva|n[úu]mero\s+de\s+reserva|c[óo]digo\s+de\s+reserva|"
-    r"reserva(?:\s+(?:id|n[úu]mero))?)\b\s*(?:is|es|:|#)?\s*"
-    r"((?=[A-Za-z0-9-]*\d)[A-Za-z0-9][A-Za-z0-9-]{1,19})\b",
-    re.IGNORECASE,
-)
 _THINKING_BLOCK_RE = re.compile(r"(?is)<think>.*?</think>\s*")
 _FINAL_ANSWER_RE = re.compile(
     r"(?ism)^\s*(?:thinking\s+process|analysis|reasoning)\s*:.*?"
     r"^\s*(?:final\s+answer|answer)\s*:\s*"
 )
 _ANSWER_LABEL_RE = re.compile(r"(?is)^\s*(?:final\s+answer|answer)\s*:\s*")
-_GUEST_NAME_RE = re.compile(
-    r"\b(?:my\s+(?:full\s+)?name\s+is|my\s+surname\s+is|my\s+last\s+name\s+is|"
-    r"i\s+am|i'm|mi\s+nombre\s+es|mi\s+apellido\s+es|me\s+llamo|soy)\s+"
-    r"([A-ZÁÉÍÓÚÜÑa-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÜÑa-záéíóúüñ]+){0,3}?)"
-    r"(?=\s*(?:[,.;!?]|\b(?:and|y|con|with|my|mi)\b|$))",
-    re.IGNORECASE,
-)
 
 
 class RequestCoverage(BaseModel):
@@ -810,7 +781,7 @@ class AgentGraph:
         useOldMessages: bool = False,
     ) -> str:
         recent_history = [] if useOldMessages else history[-8:]
-        guest_context = _build_guest_context(recent_history, tools_context)
+        guest_context = _build_guest_context(tools_context)
         initial_state: AgentState = {
             "session_id": session_id,
             "sender_phone": sender_phone,
@@ -1014,37 +985,11 @@ def _clean_guest_response(response: str) -> str | None:
     return cleaned or None
 
 
-def extract_guest_identifiers(messages: list[dict[str, str]]) -> dict[str, str]:
-    extracted: dict[str, str] = {}
-    for message in messages:
-        if message.get("role") != "user":
-            continue
-        content = message.get("content", "")
-        if not content:
-            continue
-        for match in _RESERVATION_ID_RE.finditer(content):
-            candidate = match.group(1).strip()
-            if candidate.casefold() not in _RESERVATION_ID_STOPWORDS:
-                extracted["reservation_id"] = candidate
-                break
-        name_match = _GUEST_NAME_RE.search(content)
-        if name_match:
-            candidate_name = " ".join(name_match.group(1).split())
-            if candidate_name:
-                extracted["guest_name"] = candidate_name
-    return extracted
-
-
 def _build_guest_context(
-    history: list[dict[str, str]],
     tools_context: dict[str, Any] | None,
 ) -> str:
+    # Only verified session data: identifiers in messages are read by the LLM itself (FR-07).
     context: dict[str, Any] = dict(tools_context or {})
-    extracted = extract_guest_identifiers(history)
-    if "reservation_id" not in context and "reservation_id" in extracted:
-        context["reservation_id"] = extracted["reservation_id"]
-    if "last_name" not in context and "guest_name" not in context and "guest_name" in extracted:
-        context["guest_name"] = extracted["guest_name"]
     if not context:
         return "None"
     return json.dumps(context, ensure_ascii=False, default=str)

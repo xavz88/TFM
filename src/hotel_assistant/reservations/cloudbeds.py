@@ -207,31 +207,25 @@ class CloudbedsClient:
 
     @classmethod
     def _matches_guest_name(cls, primary_guest: dict[str, Any], provided_name: str) -> bool:
-        provided = cls._normalize_name(provided_name)
+        """FR-07: every word the guest gave must belong to the registered name, and at least
+        one of them must be a last-name word. Omitted words (a second surname, the first
+        name) are allowed: "Rafael Sosa Gonzalez" matches "Rafael" / "Sosa Gonzalez Celis"."""
+        provided = set(cls._normalize_name(provided_name).split())
         if not provided:
             return False
-        guest_first = cls._normalize_name(
+        first = cls._normalize_name(
             str(primary_guest.get("guestFirstName", primary_guest.get("firstName", "")))
-        )
-        guest_last = cls._normalize_name(
+        ).split()
+        last = cls._normalize_name(
             str(primary_guest.get("guestLastName", primary_guest.get("lastName", "")))
-        )
-        guest_full = cls._normalize_name(
-            str(primary_guest.get("guestName", primary_guest.get("name", "")))
-        )
-        combined_full = " ".join(part for part in (guest_first, guest_last) if part)
-        if guest_last and provided == guest_last:
-            return True
-        if combined_full and provided == combined_full:
-            return True
-        if guest_full and provided == guest_full:
-            return True
-        if guest_last and " " in provided and provided.endswith(f" {guest_last}"):
-            if not guest_first:
-                return True
-            prefix = provided[: -(len(guest_last) + 1)].strip()
-            return prefix == guest_first or prefix.split()[0] == guest_first.split()[0]
-        return False
+        ).split()
+        if not last:
+            # Only a combined name is known: its first word is the given name.
+            full = cls._normalize_name(
+                str(primary_guest.get("guestName", primary_guest.get("name", "")))
+            ).split()
+            first, last = full[:1], full[1:]
+        return bool(provided & set(last)) and provided <= set(first) | set(last)
 
     @staticmethod
     def _normalize_name(value: str) -> str:

@@ -181,5 +181,27 @@ class CloudbedsClientTests(unittest.TestCase):
             )
 
 
+    def test_guest_name_matches_when_every_given_word_is_in_the_registered_name(self) -> None:
+        guest = {"guestFirstName": "Rafael", "guestLastName": "Sosa gonzalez celis"}
+        for name in (
+            "Rafael Sosa Gonzalez",  # second surname omitted
+            "Sosa Gonzalez",
+            "sosa",
+            "Celis",
+            "  RAFAEL   sosa gonzalez celis ",
+            "Gonzalez Sosa",
+        ):
+            with self.subTest(name=name):
+                self.assertTrue(CloudbedsClient._matches_guest_name(guest, name))
+        for name in ("Rafael", "Pedro Sosa", "Sosa Martinez", "Rafa Sosa", ""):
+            with self.subTest(name=name):
+                self.assertFalse(CloudbedsClient._matches_guest_name(guest, name))
+
+    def test_guest_name_uses_combined_name_when_last_name_is_missing(self) -> None:
+        guest = {"guestName": "Rafael Sosa Gonzalez Celis"}
+        self.assertTrue(CloudbedsClient._matches_guest_name(guest, "Rafael Sosa"))
+        self.assertFalse(CloudbedsClient._matches_guest_name(guest, "Rafael"))
+
+
 if __name__ == "__main__":
     unittest.main()
