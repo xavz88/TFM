@@ -23,6 +23,8 @@ class ToolArgs(BaseModel):
 class FakeRunner:
     def __init__(self) -> None:
         self.outputs = iter([
+            # Split step (FR-03): the plan's request text must not be logged either.
+            '{"requests":[{"request":"PRIVATE_PLANNED_REQUEST","type":"other"}]}',
             '{"tool":"lookup","arguments":{"query":"PRIVATE_TOOL_ARGUMENT"}}',
             '{"final":"PRIVATE_REPLY"}',
         ])
@@ -62,6 +64,8 @@ class WorkerLoggingTests(unittest.TestCase):
 
         output = "\n".join(logs.output)
         self.assertIn("Agent processing started", output)
+        self.assertIn("Request split finished", output)
+        self.assertIn("types=['other']", output)
         self.assertIn("LLM evaluation started", output)
         self.assertIn("iteration=1", output)
         self.assertIn("iteration=2", output)
@@ -72,6 +76,7 @@ class WorkerLoggingTests(unittest.TestCase):
         for secret in (
             "+34910000000",
             "PRIVATE_GUEST_MESSAGE",
+            "PRIVATE_PLANNED_REQUEST",
             "PRIVATE_TOOL_ARGUMENT",
             "PRIVATE_TOOL_RESULT",
             "PRIVATE_REPLY",

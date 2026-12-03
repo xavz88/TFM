@@ -1,4 +1,5 @@
-"""Single bounded LangGraph tool-selection loop."""
+"""LangGraph agent: plan the message (split), resolve general hotel questions, then a
+bounded tool-selection loop for the remaining requests."""
 
 from __future__ import annotations
 
@@ -7,18 +8,20 @@ import logging
 import re
 import time
 from datetime import date
-from typing import Any, NotRequired, TypedDict
+from typing import Any, NotRequired, TypedDict, cast
 
 from langchain_core.tools import StructuredTool
 from langchain_core.tools.base import ToolException
 from langgraph.graph import END, StateGraph
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
-from hotel_assistant.core.prompts import agent_prompt
+from hotel_assistant.core.prompts import SPLIT_PROMPT, agent_prompt
 from hotel_assistant.core.tool_registry import (
+    MAX_PLAN_REQUESTS,
     ToolExecutionError,
     decision_schema,
     describe_tools,
+    plan_schema,
 )
 from hotel_assistant.models.runtime import ModelRunner
 
@@ -49,12 +52,6 @@ _REQUEST_TYPE_TOOLS: dict[str, tuple[str, ...]] = {
 # so a message with several hotel questions can search each of them.
 _MAX_RETRIEVED_CHUNKS = 4
 _MAX_CHUNKS_PER_QUERY = 2
-# Words ignored when matching a request with the document queries searched for it.
-_STOPWORDS = frozenset(
-    "the and for are you your can could would will what when where which who how does do "
-    "did have has there is any with this that from our hotel please tell about my me "
-    "want like also get much many time some book booking reservation room rooms".split()
-)
 # A final answer saying requested information is missing.
 # Only phrasings about missing *information*: "a room is not available" is a valid answer.
 _UNAVAILABLE_RE = re.compile(
@@ -132,13 +129,20 @@ class RequestCoverage(BaseModel):
     type: str
 
 
+class RequestPlan(BaseModel):
+    """Output of the split step: the guest's message as separate typed requests."""
+
+    requests: list[RequestCoverage] = Field(min_length=1)
+
+
 class AgentDecision(BaseModel):
     """One agent step: either a tool call with its arguments or a final answer."""
 
     tool: str | None = None
     arguments: dict[str, Any] = Field(default_factory=dict)
     final: str | None = None
-    # Checklist of the guest's requests that a final answer must cover; never sent to the guest.
+    # Former per-answer checklist; the plan of the split step replaced it (FR-03). Accepted
+    # and ignored so an older decision still validates.
     requests: list[RequestCoverage] = Field(default_factory=list)
     # Internal interpretation notes for policy answers; logged, never sent to the guest.
     reasoning: str | None = None
@@ -162,6 +166,10 @@ class AgentState(TypedDict):
     invocations: int
     executed_tools: list[str]
     retrieval_seen: dict[str, list[str]]
+    # The message's requests from the split step: [{"request": ..., "type": ...}].
+    plan: list[dict[str, str]]
+    # Fine-tuned knowledge-step answers: [{"request": ..., "answer": ...}].
+    knowledge: list[dict[str, str]]
     response: NotRequired[str]
     decision: NotRequired[dict[str, Any]]
     last_tool: NotRequired[str]
@@ -174,6 +182,10 @@ class AgentState(TypedDict):
     pending_note: NotRequired[str]
     # Tools the next step must call because a rejected answer lacked their observation.
     forced_tools: NotRequired[list[str]]
+    # Last final answer rejected by the coverage check, and whether the current tool step
+    # was forced by that rejection: if the forced tool fails, that answer is returned.
+    rejected_final: NotRequired[str]
+    coverage_step: NotRequired[bool]
     # Confirmations of extras added this turn that the final answer must contain.
     confirmations: NotRequired[list[str]]
 
@@ -197,10 +209,18 @@ class AgentGraph:
 
     def _build_graph(self) -> Any:
         graph = StateGraph(AgentState)
+        graph.add_node("split", self._split_node)
+        graph.add_node("resolve", self._resolve_node)
         graph.add_node("agent", self._agent_node)
         graph.add_node("tool", self._tool_node)
         graph.add_node("fallback", self._fallback_node)
-        graph.set_entry_point("agent")
+        graph.set_entry_point("split")
+        graph.add_edge("split", "resolve")
+        graph.add_conditional_edges(
+            "resolve",
+            lambda state: "end" if state.get("response") else "agent",
+            {"agent": "agent", "end": END},
+        )
         graph.add_conditional_edges(
             "agent",
             self._after_agent,
@@ -213,6 +233,86 @@ class AgentGraph:
         )
         graph.add_edge("fallback", END)
         return graph.compile()
+
+    def _split_node(self, state: AgentState) -> dict[str, Any]:
+        """FR-03: the LLM splits the message into typed, self-contained requests."""
+        prompt = SPLIT_PROMPT.invoke(
+            {
+                "current_date": date.today().strftime("%A %Y-%m-%d"),
+                "history": json.dumps(state["history"], ensure_ascii=False),
+                "user_input": state["user_input"],
+            }
+        ).to_string()
+        started = time.monotonic()
+        try:
+            raw = self._runner.complete(
+                prompt, json_mode=True, schema=plan_schema(list(_REQUEST_TYPE_TOOLS))
+            )
+            plan = RequestPlan.model_validate_json(raw)
+        except (RuntimeError, ValueError) as exc:
+            LOGGER.warning(
+                "Request split failed; continuing without a plan: session=%s error_type=%s",
+                state["session_id"],
+                type(exc).__name__,
+            )
+            return {"plan": []}
+        items = [
+            {"request": item.request.strip(), "type": item.type}
+            for item in plan.requests[:MAX_PLAN_REQUESTS]
+            if item.request.strip() and item.type in _REQUEST_TYPE_TOOLS
+        ]
+        LOGGER.info(
+            "Request split finished: session=%s types=%s elapsed=%.2fs",
+            state["session_id"],
+            [item["type"] for item in items],
+            time.monotonic() - started,
+        )
+        return {"plan": items}
+
+    def _resolve_node(self, state: AgentState) -> dict[str, Any]:
+        """FR-03, FR-05, FR-06: answer the plan's general hotel questions with the mode's
+        knowledge source before the agent loop handles the rest."""
+        questions = [
+            item["request"] for item in state["plan"] if item["type"] == "hotel_information"
+        ][:_MAX_RETRIEVED_CHUNKS]
+        if not questions:
+            return {}
+        if state["use_rag"]:
+            if _REPEATABLE_TOOL not in self._tools:
+                return {}
+            current: dict[str, Any] = dict(state)
+            for question in questions:
+                step = self._execute_tool(
+                    cast(AgentState, current), _REPEATABLE_TOOL, {"query": question}
+                )
+                if step.get("last_error"):
+                    # The agent can still search; a failed upfront search is not a turn error.
+                    current["invocations"] = step["invocations"]
+                    continue
+                current.update(step)
+            return {
+                key: current[key]
+                for key in ("invocations", "observations", "retrieval_seen", "executed_tools")
+            }
+        answers: list[dict[str, str]] = []
+        for question in questions:
+            LOGGER.info("Knowledge step started: session=%s", state["session_id"])
+            try:
+                raw_answer = self._runner.complete(question)
+            except RuntimeError:
+                LOGGER.warning("Knowledge step failed: session=%s", state["session_id"])
+                continue
+            answer = _clean_guest_response(raw_answer)
+            if not answer or _is_json(answer) or self._leaks_tool_instructions(answer):
+                LOGGER.warning("Knowledge step answer discarded: session=%s", state["session_id"])
+                continue
+            answers.append({"request": question, "answer": answer})
+        updates: dict[str, Any] = {"knowledge": answers}
+        only_general = all(item["type"] == "hotel_information" for item in state["plan"])
+        if only_general and answers and len(answers) == len(state["plan"]):
+            # FR-06: nothing left for the agent; the knowledge answers are the response.
+            updates["response"] = " ".join(entry["answer"] for entry in answers)
+        return updates
 
     def _agent_node(self, state: AgentState) -> dict[str, Any]:
         if state.get("last_error") and state.get("retry_used"):
@@ -246,16 +346,13 @@ class AgentGraph:
         policy_lookup_required = (
             not state.get("last_error")
             and _RATE_TOOL in state["executed_tools"]
-            and _REPEATABLE_TOOL not in state["executed_tools"]
+            and not _searched_after_rate(state["executed_tools"])
             and _REPEATABLE_TOOL in available_tools
         )
         # After rate details and the policy document are both observed, the answer states the
         # policy. The rate tool already applies the document's tag rules (rate_policy), so no
         # free-form reasoning is generated: it ran away on multi-request messages.
-        policy_interpretation = (
-            _RATE_TOOL in state["executed_tools"]
-            and _REPEATABLE_TOOL in state["executed_tools"]
-        )
+        policy_interpretation = _searched_after_rate(state["executed_tools"])
         mode_note = ""
         if policy_interpretation:
             mode_note = (
@@ -315,25 +412,27 @@ class AgentGraph:
                 "history": json.dumps(state["history"], ensure_ascii=False),
                 "user_input": state["user_input"],
                 "observations": "\n".join(state["observations"]),
+                "plan": _plan_text(state),
                 "mode_instructions": (
-                    "FINE-TUNED MODE: Answer general, non-personal hotel questions "
-                    "(facilities, services, schedules, rooms, directions, hotel policies) "
-                    "directly from your fine-tuned hotel knowledge, without a tool. You MUST "
-                    "use the appropriate reservation tool for every guest-specific question "
-                    "(the guest's reservation, availability for new dates, extras). "
+                    "FINE-TUNED MODE: General hotel questions marked (answered separately) "
+                    "are answered from your fine-tuned hotel knowledge and added to your "
+                    "answer; do not repeat them. Answer any other general hotel question "
+                    "from your fine-tuned hotel knowledge, without a tool. You MUST use the "
+                    "appropriate reservation tool for every guest-specific request (the "
+                    "guest's reservation, availability for new dates, extras). "
                     "search_hotel_document is only for interpreting the guest's booked rate "
                     "(breakfast inclusion, payment, cancellation) after "
                     "get_reservation_rate_details; never use it for other questions."
                     if not state["use_rag"]
                     else
-                    "RAG MODE: You MUST call search_hotel_document before answering any "
-                    "general hotel-fact question (location, how to arrive, facilities, "
-                    "schedules, services, policies). For example, the guest asks \"Is there "
-                    "a pool?\" or \"Can I check in late at night?\" -> "
-                    "{\"tool\":\"search_hotel_document\",\"arguments\":"
-                    "{\"query\":\"<short topic of the question>\"}}. You MUST use the "
-                    "appropriate reservation tool for every guest-specific reservation "
-                    "question. Do not compose a final answer from model knowledge alone."
+                    "RAG MODE: The hotel document sections found for the planned "
+                    "hotel_information requests are already in the observations; answer "
+                    "them from those sections. If a section does not answer its request, or "
+                    "the guest asks a general hotel-fact question that is not planned, call "
+                    "search_hotel_document with a short query about exactly that topic. You "
+                    "MUST use the appropriate reservation tool for every guest-specific "
+                    "reservation request. Do not compose a final answer from model "
+                    "knowledge alone."
                 ) + mode_note,
             }
         )
@@ -350,7 +449,6 @@ class AgentGraph:
                     or coverage_forced
                     or bool(state.get("last_error") and state.get("last_tool"))
                 ),
-                request_types=list(_REQUEST_TYPE_TOOLS),
             ),
         )
         LOGGER.info(
@@ -396,6 +494,7 @@ class AgentGraph:
                     return {
                         "coverage_retry": True,
                         "coverage_retries": state.get("coverage_retries", 0) + 1,
+                        "rejected_final": decision.final,
                         "forced_tools": missing_tools,
                         "pending_note": (
                             "Your previous answer was rejected because these requests were "
@@ -415,14 +514,11 @@ class AgentGraph:
                     )
                     return {"response": self._answer_from_observations(state)}
             LOGGER.info(
-                "Agent produced final response: session=%s requests=%s",
+                "Agent produced final response: session=%s planned_types=%s",
                 state["session_id"],
-                [(item.type, item.request) for item in decision.requests],
+                [item["type"] for item in state["plan"]],
             )
-            answer = _without_rate_talk(decision.final, state["observations"])
-            if state["use_rag"]:
-                answer = _without_ungrounded_values(answer, _grounding_text(state))
-            return {"response": answer}
+            return {"response": self._accepted_answer(state, decision.final)}
         if not decision.tool or decision.tool not in self._tools:
             LOGGER.warning("LLM selected an unknown tool: session=%s", state["session_id"])
             return {
@@ -446,9 +542,17 @@ class AgentGraph:
             "decision": decision.model_dump(),
             "retry_used": bool(state.get("last_error")),
             "coverage_retry": False,
+            "coverage_step": coverage_forced,
             "pending_note": "",
             "forced_tools": [],
         }
+
+    def _accepted_answer(self, state: AgentState, final: str) -> str:
+        """Last cleanups of a final answer before it reaches the guest."""
+        answer = _without_rate_talk(final, state["observations"])
+        if state["use_rag"]:
+            answer = _without_ungrounded_values(answer, _grounding_text(state))
+        return answer
 
     def _unhandled_requests(
         self, state: AgentState, decision: AgentDecision
@@ -457,18 +561,27 @@ class AgentGraph:
         executed = set(state["executed_tools"])
         pending: list[str] = []
         missing_tools: list[str] = []
-        for item in decision.requests:
+        for item in state["plan"]:
+            request, kind = item["request"], item["type"]
             required = [
                 tool
-                for tool in _REQUEST_TYPE_TOOLS.get(item.type, ())
+                for tool in _REQUEST_TYPE_TOOLS.get(kind, ())
                 if tool in self._tools
-                # Fine-tuned mode may answer general hotel facts from its own training.
-                and not (tool == _REPEATABLE_TOOL and item.type == "hotel_information"
+                # Fine-tuned mode answers general hotel facts from its own training (FR-06).
+                and not (tool == _REPEATABLE_TOOL and kind == "hotel_information"
                          and not state["use_rag"])
             ]
             missing = [tool for tool in required if tool not in executed]
+            if (
+                kind == "rate_policy"
+                and _REPEATABLE_TOOL in required
+                and _REPEATABLE_TOOL not in missing
+                and not _searched_after_rate(state["executed_tools"])
+            ):
+                # A search made for another request before the rate tool is not the policy.
+                missing.append(_REPEATABLE_TOOL)
             if missing:
-                pending.append(f"'{item.request}' ({item.type}) needs {' and '.join(missing)}")
+                pending.append(f"'{request}' ({kind}) needs {' and '.join(missing)}")
                 missing_tools.extend(tool for tool in missing if tool not in missing_tools)
         if (
             _EXTRA_TOOL in self._tools
@@ -532,45 +645,6 @@ class AgentGraph:
                 missing_tools.append(_ANY_TOOL)
         if _PLACEHOLDER_RE.search(final):
             pending.append("the answer contains a template placeholder; write the real answer")
-        # Every hotel question needs a search about it: a search made for another topic
-        # (for example the rate policy) does not answer "Is there a pool?".
-        searched_queries = list(state["retrieval_seen"])
-        for item in decision.requests:
-            needs_document = item.type == "rate_policy" or (
-                item.type == "hotel_information" and state["use_rag"]
-            )
-            words = _keywords(item.request)
-            if (
-                needs_document
-                and words
-                and document_offered
-                and chunks_seen < _MAX_RETRIEVED_CHUNKS
-                and not any(words & _keywords(query) for query in searched_queries)
-            ):
-                pending.append(
-                    f"'{item.request}' needs search_hotel_document with a query about it "
-                    f"(for example: {' '.join(sorted(words))})"
-                )
-                if _REPEATABLE_TOOL not in missing_tools:
-                    missing_tools.append(_REPEATABLE_TOOL)
-        needs_search = sum(
-            1
-            for item in decision.requests
-            if item.type == "rate_policy" or (item.type == "hotel_information" and state["use_rag"])
-        )
-        searches = state["executed_tools"].count(_REPEATABLE_TOOL)
-        if (
-            document_offered
-            and searches < min(needs_search, _MAX_RETRIEVED_CHUNKS)
-            and chunks_seen < _MAX_RETRIEVED_CHUNKS
-        ):
-            pending.append(
-                f"{needs_search} requests need the hotel document but it was searched "
-                f"{searches} time(s); search it for the request not covered yet, with a short "
-                "query about exactly that topic"
-            )
-            if _REPEATABLE_TOOL not in missing_tools:
-                missing_tools.append(_REPEATABLE_TOOL)
         return pending, missing_tools
 
     def _after_agent(self, state: AgentState) -> str:
@@ -586,11 +660,35 @@ class AgentGraph:
         return "tool"
 
     def _tool_node(self, state: AgentState) -> dict[str, Any]:
-        
         decision = state["decision"]
         assert decision is not None
-        tool_name = str(decision["tool"])
-        arguments = dict(decision.get("arguments") or {})
+        updates = self._execute_tool(
+            state, str(decision["tool"]), dict(decision.get("arguments") or {})
+        )
+        rejected = state.get("rejected_final")
+        if updates.get("last_error") and state.get("coverage_step") and rejected:
+            # FR-03: the coverage check forced this tool, but it cannot run (for example a
+            # reservation lookup for a guest with no booking, or a wrong plan type). The
+            # answer the model had written is better than a fallback, unless it claims an
+            # extra that was never added.
+            claims_extra = (
+                _EXTRA_TOOL in self._tools
+                and _EXTRA_TOOL not in state["executed_tools"]
+                and _WRITE_CLAIM_RE.search(rejected)
+            )
+            if not claims_extra:
+                LOGGER.warning(
+                    "Forced tool failed; returning the rejected answer: session=%s tool=%s",
+                    state["session_id"],
+                    decision["tool"],
+                )
+                updates["response"] = self._accepted_answer(state, rejected)
+        return updates
+
+    def _execute_tool(
+        self, state: AgentState, tool_name: str, arguments: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Run one tool and return the state updates (observation, budget, retrieval)."""
         tool = self._tools[tool_name]
         if tool_name == "search_hotel_document":
             query = str(arguments.get("query") or state["user_input"])
@@ -823,15 +921,48 @@ class AgentGraph:
             "invocations": 0,
             "executed_tools": [],
             "retrieval_seen": {},
+            "plan": [],
+            "knowledge": [],
             "retry_used": False,
         }
         result = self._graph.invoke(initial_state)
         response = result.get("response")
         if not isinstance(response, str) or not response.strip():
             response = self._safe_fallback(initial_state)
-        response = _with_confirmations(response.strip(), result.get("confirmations", []))
+        response = _with_knowledge(response.strip(), result.get("knowledge", []))
+        response = _with_confirmations(response, result.get("confirmations", []))
         response = _with_options_text(response, result.get("observations", []))
         return _with_extra_bed_note(response, result.get("observations", []))
+
+
+def _searched_after_rate(executed_tools: list[str]) -> bool:
+    """Whether the document was searched after the rate tool (the policy lookup, FR-08)."""
+    if _RATE_TOOL not in executed_tools:
+        return False
+    after_rate = executed_tools[executed_tools.index(_RATE_TOOL) + 1 :]
+    return _REPEATABLE_TOOL in after_rate
+
+
+def _plan_text(state: AgentState) -> str:
+    """The planned requests for the agent prompt, marking those already answered."""
+    if not state["plan"]:
+        return "None"
+    answered = {entry["request"] for entry in state["knowledge"]}
+    return "\n".join(
+        f"- [{item['type']}] {item['request']}"
+        + (" (answered separately)" if item["request"] in answered else "")
+        for item in state["plan"]
+    )
+
+
+def _with_knowledge(response: str, knowledge: list[dict[str, str]]) -> str:
+    """FR-06: append each fine-tuned knowledge answer the response does not contain yet."""
+    missing = [
+        entry["answer"]
+        for entry in knowledge
+        if entry["answer"].casefold() not in response.casefold()
+    ]
+    return " ".join([response, *missing]) if missing else response
 
 
 def _quoted_rate_names(observations: list[str], answer: str) -> list[str]:
@@ -865,16 +996,6 @@ _AMOUNT_RE = re.compile(
     re.IGNORECASE,
 )
 _NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?")
-
-
-def _keywords(text: str) -> set[str]:
-    """Content words of a request or query, singularised, for topic matching."""
-    words = re.findall(r"[a-z]+", text.casefold())
-    return {
-        word[:-1] if word.endswith("s") and len(word) > 3 else word
-        for word in words
-        if len(word) >= 3 and word not in _STOPWORDS
-    }
 
 
 def _grounding_text(state: AgentState) -> str:

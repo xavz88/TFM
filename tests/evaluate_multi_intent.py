@@ -166,16 +166,34 @@ class SimulatedCloudbeds(CloudbedsClient):
         return [{"propertyCurrency": {"currencyCode": "EUR"}, "propertyRooms": entries}]
 
 
+_DOCUMENT_TOOL = "search_hotel_document"
+_RATE_TOOL = "get_reservation_rate_details"
+
+
+def required_tools(case: MultiIntentCase, use_rag: bool) -> list[str]:
+    """Tools a case needs in the evaluated mode.
+
+    Fine-tuned mode answers general hotel questions from its training (FR-06): the document
+    is only required to interpret the booked rate, so a case needs it only together with the
+    rate tool. The answer content checks still apply in both modes.
+    """
+    if use_rag or _RATE_TOOL in case.required_tools:
+        return list(case.required_tools)
+    return [tool for tool in case.required_tools if tool != _DOCUMENT_TOOL]
+
+
 def check_case(
     case: MultiIntentCase,
     answer: str,
     tool_calls: list[str],
     cloudbeds: SimulatedCloudbeds,
+    *,
+    use_rag: bool = True,
 ) -> list[str]:
     """Return the failed checks of one case (empty when it passed)."""
     failures = []
     lowered = answer.casefold()
-    for tool in case.required_tools:
+    for tool in required_tools(case, use_rag):
         if tool not in tool_calls:
             failures.append(f"tool not called: {tool}")
     for tool in case.forbidden_tools:
@@ -255,6 +273,7 @@ def run() -> None:
                 ),
                 extra_bed_pricing=pricing,
                 booking_engine_url=settings.booking_engine_url,
+                use_rag=settings.use_rag,
             )
             agent = EvaluationGraph(
                 components.runner,
@@ -276,7 +295,9 @@ def run() -> None:
                 raw_answer = f"<agent error: {type(exc).__name__}: {exc}>"
             # The worker sends the answer cut to the WhatsApp limit; check what the guest gets.
             answer = limit_response(raw_answer)
-            failures = check_case(case, answer, agent.tool_calls, cloudbeds)
+            failures = check_case(
+                case, answer, agent.tool_calls, cloudbeds, use_rag=settings.use_rag
+            )
             if len(raw_answer) > MAX_RESPONSE_CHARS:
                 failures.append(
                     f"answer is {len(raw_answer)} chars and was cut to {MAX_RESPONSE_CHARS}"

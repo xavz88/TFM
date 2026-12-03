@@ -14,6 +14,8 @@ INTERNAL_ARGUMENT = "x-internal"
 # A guest message rarely carries more than a few requests; the checklist is bounded so it
 # cannot consume the output budget.
 MAX_CHECKLIST_REQUESTS = 5
+# Requests in the turn's plan (split node, FR-03).
+MAX_PLAN_REQUESTS = 6
 _DROPPED_SCHEMA_KEYS = {"title", "default", INTERNAL_ARGUMENT}
 
 
@@ -142,6 +144,31 @@ def decision_schema(
         }
     )
     return {"anyOf": alternatives}
+
+
+def plan_schema(request_types: list[str]) -> dict[str, Any]:
+    """JSON schema of the split step: the message's requests, each with one known type."""
+    return {
+        "type": "object",
+        "properties": {
+            "requests": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": MAX_PLAN_REQUESTS,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "request": {"type": "string", "minLength": 1},
+                        "type": {"enum": list(request_types)},
+                    },
+                    "required": ["request", "type"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["requests"],
+        "additionalProperties": False,
+    }
 
 
 def describe_tools(tools: Mapping[str, StructuredTool]) -> str:

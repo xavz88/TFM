@@ -98,11 +98,12 @@ class EvaluationGraph(AgentGraph):
             booking_engine_url=booking_engine_url,
         )
 
-    def _tool_node(self, state: AgentState) -> dict[str, Any]:
-        decision = state["decision"]
-        if decision is not None:
-            self.tool_calls.append(str(decision["tool"]))
-        return super()._tool_node(state)
+    def _execute_tool(
+        self, state: AgentState, tool_name: str, arguments: dict[str, Any]
+    ) -> dict[str, Any]:
+        # Records the agent's tool calls and the searches made by the resolve step.
+        self.tool_calls.append(tool_name)
+        return super()._execute_tool(state, tool_name, arguments)
 
 
 def local_settings(settings: Settings) -> Settings:

@@ -128,5 +128,13 @@
     "required_tools": ["get_reservation_rate_details", "search_hotel_document", "manage_reservation_extra"],
     "must_contain": [["14 days", "fourteen days", "flexible"], ["breakfast"], ["added"]],
     "expected_items": [["BREAKFAST", 4]]
+  },
+  {
+    "id": "prospective_guest_room_price_and_dog",
+    "message": "Hi Sa Vall team,\n\nWe came across your beautiful hotel and would love to spend a few peaceful days in Valldemossa from December 28 to 31, together with our calm, medium-sized dog.\n\nWe saw the Standard Double Room on your website for €351.13. As we are travelling with our dog, we would ideally love a room in a quiet part of the property, where not many guests walk past the door. Would the Standard Double Room be a good choice for us?\n\nWould it be possible to offer us a slightly better price if we book directly with you for these three nights? And is there an additional charge for our dog?\n\nThank you so much for your help!\n\nWarm regards,\nCharlene & Kevin",
+    "required_tools": ["check_room_availability", "search_hotel_document"],
+    "forbidden_tools": ["get_reservation_details"],
+    "must_contain": [["25"], ["dog", "pet"], ["Standard"], ["savallvalldemossa.es/bookings"]],
+    "must_not_contain": ["could not safely complete"]
   }
 ]

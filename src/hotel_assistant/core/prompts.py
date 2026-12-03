@@ -31,8 +31,6 @@ def _routing_examples(use_rag: bool) -> str:
     room_difference = (
         '{{"tool":"search_hotel_document","arguments":{{"query":"room categories and '
         'features"}}}}. '
-        if use_rag
-        else '{{"final":"<the difference, from your hotel knowledge>"}}. '
     )
     bathtub = (
         '{{"tool":"search_hotel_document","arguments":{{"query":"<room type> bathtub"}}}}. '
@@ -62,10 +60,13 @@ def _routing_examples(use_rag: bool) -> str:
                 'Guest asks "Do you have a room for 3 adults?" (no dates) -> '
                 '{{"tool":"check_room_availability","arguments":{{"adults":3}}}}. '
             ),
+            # Fine-tuned mode answers room differences in the knowledge step (FR-06).
             (
                 'After seeing prices, guest asks "What is the difference between the Standard '
                 f'and the Superior room?" -> {room_difference}'
-            ),
+            )
+            if use_rag
+            else "",
             _WINE_EXAMPLE,
             (
                 'Guest asks "Does my room have a bathtub?" -> first '
@@ -112,8 +113,20 @@ _EXTRAS_RULE = (
 )
 
 _HOTEL_INFORMATION_NEEDS = {
-    True: "needs search_hotel_document",
-    False: "is answered from your fine-tuned hotel knowledge without a tool",
+    True: (
+        "is answered from the hotel document sections already in the observations; if a "
+        "section does not answer it, call search_hotel_document with a more specific query"
+    ),
+    False: (
+        "marked (answered separately) is answered by the system from your fine-tuned hotel "
+        "knowledge and added to your answer: do not answer it again and do not call a tool for "
+        "it; answer any other general hotel question from your fine-tuned hotel knowledge "
+        "without a tool"
+    ),
+}
+_FINAL_SCOPE = {
+    True: "",
+    False: " except those marked (answered separately), which are added automatically",
 }
 
 _SHARED_TAIL = (
@@ -132,23 +145,20 @@ _SHARED_TAIL = (
     'following its arguments schema>}}}}; use {{}} when no argument is needed, '
     'and do not include a "final" key. '
     "When you are ready to answer, reply with "
-    '{{"requests":[{{"request":"<one thing the guest asked>","type":"<request type>"}}],'
-    '"final":"<guest-facing answer>"}}. '
-    "MULTIPLE REQUESTS: a message may contain several requests (for example availability "
-    "and a hotel question, or reservation details and adding an extra). List every request "
-    "in requests as a separate item, one item per question (never merge two questions into "
-    "one item), with its type: hotel_information (facilities, services, schedules, "
-    "directions, rooms, policies, prices of hotel services) <hotel_information_needs>; "
-    "availability (free rooms or prices for a stay) needs check_room_availability; "
-    "reservation_details (the guest's dates, room, status, guests, balance) needs "
-    "get_reservation_details; rate_policy (whether the guest's booking includes breakfast, "
-    "its cancellation or payment) needs get_reservation_rate_details and "
-    "search_hotel_document; add_extra (any service the guest wants added to their booking: breakfast, late check-out, wine, airport shuttle, a cake...) needs manage_reservation_extra; you can add extras, never tell the guest you cannot; extras_catalog (which "
-    "extras exist) needs get_available_extras; other is only for greetings, thanks, and "
-    "requests outside hotel services that you decline. Handle the requests one tool call at "
-    "a time and answer only when every request has the observation its type needs. The "
-    "final answer must address every request; never say an extra was added unless "
-    "manage_reservation_extra returned added true. "
+    '{{"final":"<guest-facing answer>"}}. '
+    "PLANNED REQUESTS: the guest's message has already been split into the requests listed "
+    "under 'Planned requests', each with its type. Handle them one tool call at a time: "
+    "hotel_information <hotel_information_needs>; availability needs "
+    "check_room_availability; reservation_details needs get_reservation_details; "
+    "rate_policy needs get_reservation_rate_details and then search_hotel_document; "
+    "add_extra (any service the guest wants added to their booking: breakfast, late "
+    "check-out, wine, airport shuttle, a cake...) needs manage_reservation_extra; you can add "
+    "extras, never tell the guest you cannot; extras_catalog needs get_available_extras; "
+    "other needs no tool (greetings, thanks, and requests outside hotel services that you "
+    "decline). If the planned requests are None, identify the requests of the message "
+    "yourself. Answer only when every planned request has the observation its type needs. "
+    "The final answer must address every planned request<final_scope>; never say an extra "
+    "was added unless manage_reservation_extra returned added true. "
 )
 
 
@@ -255,6 +265,7 @@ def _system_prompt(use_rag: bool) -> str:
         .replace("<missing_service>", missing_service)
         .replace("<hybrid_next>", hybrid_next)
         .replace("<hotel_information_needs>", _HOTEL_INFORMATION_NEEDS[use_rag])
+        .replace("<final_scope>", _FINAL_SCOPE[use_rag])
     )
 
 
@@ -264,6 +275,7 @@ _HUMAN_MESSAGE = (
     "Known guest/reservation context:\n{guest_context}\n\n"
     "Recent conversation messages (oldest first):\n{history}\n\n"
     "Question:\n{user_input}\n\n"
+    "Planned requests:\n{plan}\n\n"
     "Tool observations:\n{observations}"
 )
 
@@ -279,3 +291,68 @@ FINETUNED_AGENT_PROMPT = ChatPromptTemplate.from_messages(
 
 def agent_prompt(use_rag: bool) -> ChatPromptTemplate:
     return AGENT_PROMPT if use_rag else FINETUNED_AGENT_PROMPT
+
+
+# Split step (FR-03): one short call, before the agent loop, that lists the message's
+# requests. Its examples are not taken from the evaluation cases.
+_SPLIT_SYSTEM = (
+    "You split a hotel guest's WhatsApp message into its separate requests. Reply only with "
+    '{{"requests":[{{"request":"<request>","type":"<type>"}}]}}. '
+    "Rules: one item per question or task; never merge two questions into one item, and "
+    "never split one question into parts ('What are the check-in and check-out times?' is "
+    "one request). Rewrite each request as a short self-contained English question or "
+    "instruction that keeps every detail the guest gave (dates, number of people, "
+    "quantities, names, reservation ID). Include requests the guest implies: travelling "
+    "with a pet also asks whether pets are allowed and their fee. Use the recent "
+    "conversation only to resolve references such as 'that date' or 'the same room'. "
+    "Types: hotel_information = general hotel facts that do not depend on the guest's "
+    "booking (facilities, services and their prices, schedules, directions, parking, pets, "
+    "room categories and their features, hotel policies and fees); availability = free "
+    "rooms or prices for a stay; reservation_details = the guest's own existing booking "
+    "(dates, assigned room, status, guests, balance) and features of the room already "
+    "assigned to them; rate_policy = whether the guest's own existing booking includes "
+    "breakfast, or its cancellation or payment conditions; add_extra = adding any service "
+    "to the guest's existing booking (breakfast, late check-out, wine, cake, airport "
+    "shuttle...); extras_catalog = which extras can be added; other = greetings, thanks, "
+    "and anything outside hotel services. Use reservation_details, rate_policy and "
+    "add_extra only when the guest already has a booking (they say 'my booking', 'my "
+    "room', 'my reservation' or give a booking ID). A guest who is planning a stay has no "
+    "booking yet: questions about which room type suits them, what a room is like, or "
+    "rates and discounts in general are hotel_information, and prices for their dates are "
+    "availability. "
+    "Examples: "
+    '"Is there a room for 2 adults next weekend? Can I bring my cat?" -> '
+    '{{"requests":[{{"request":"Is there a room for 2 adults next weekend?","type":'
+    '"availability"}},{{"request":"Are pets allowed and is there a pet fee?","type":'
+    '"hotel_information"}}]}}. '
+    '"Good morning! When is check-in and where can I park?" -> '
+    '{{"requests":[{{"request":"Good morning","type":"other"}},{{"request":"What time is '
+    'check-in?","type":"hotel_information"}},{{"request":"Where can guests park?","type":'
+    '"hotel_information"}}]}}. '
+    '"My surname is Lopez, booking 4455. Is breakfast included? Also add a bottle of '
+    'cava." -> {{"requests":[{{"request":"Is breakfast included in my reservation 4455 '
+    '(surname Lopez)?","type":"rate_policy"}},{{"request":"Add 1 bottle of cava to my '
+    'reservation 4455 (surname Lopez).","type":"add_extra"}}]}}. '
+    '"We want to come in April with our baby. Would a Superior room suit us, and is a '
+    'cot available?" -> {{"requests":[{{"request":"Is there a room for 2 adults and a baby '
+    'in April?","type":"availability"}},{{"request":"Is the Superior room suitable for a '
+    'couple with a baby?","type":"hotel_information"}},{{"request":"Is a baby cot '
+    'available?","type":"hotel_information"}}]}}. '
+    '"Does my room have a terrace, and what extras do you have?" -> '
+    '{{"requests":[{{"request":"Does my room have a terrace?","type":"reservation_details"}},'
+    '{{"request":"Which extras can I add to my reservation?","type":"extras_catalog"}}]}}.'
+)
+
+SPLIT_PROMPT = ChatPromptTemplate.from_messages(
+    [
+        ("system", _SPLIT_SYSTEM),
+        (
+            "human",
+            (
+                "Today's date: {current_date}\n\n"
+                "Recent conversation messages (oldest first):\n{history}\n\n"
+                "Message:\n{user_input}"
+            ),
+        ),
+    ]
+)

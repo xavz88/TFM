@@ -92,11 +92,11 @@ Tasks are listed in dependency order. Each estimate is at most 25 minutes; split
 
 - [ ] **T20 — Build the LangGraph sufficiency and response path (25 min)**  
   **RF:** FR-02, FR-03. **Depends on:** T14, T16, T19.  
-  Hecho cuando: A fake-model graph can decide to answer from available information or produce an English final response without calling a tool, and the graph entry point is the LLM agent node: no tool (including retrieval) runs and no keyword/regex pre-router exists before the model's first decision.
+  Hecho cuando: A fake-model graph can decide to answer from available information or produce an English final response without calling a tool, and the graph entry point is the LLM split node (T65): no keyword/regex pre-router exists, and no tool runs before the model's plan.
 
 - [ ] **T21 — Add one-tool invocation and observation transitions (25 min)**  
   **RF:** FR-03. **Depends on:** T18, T20.  
-  Hecho cuando: Each graph step invokes at most one tool and returns its observation to the main graph for a new sufficiency evaluation; a fake-model test chains a reservation tool and then, in RAG mode, `search_hotel_document` for a hybrid question, and the RAG system prompt carries the router instructions and few-shot routing examples from the plan.
+  Hecho cuando: Each agent step invokes at most one tool and returns its observation to the main graph for a new sufficiency evaluation; a final answer is checked against the plan of T65, not against a request list written by the model; a fake-model test chains a reservation tool and then, in RAG mode, `search_hotel_document` for a hybrid question, and the RAG system prompt carries the router instructions and few-shot routing examples from the plan.
 
 - [ ] **T22 — Enforce the invocation cap, retry, and fallback (25 min)**  
   **RF:** FR-03. **Depends on:** T21.  
@@ -305,3 +305,21 @@ Tasks are listed in dependency order. Each estimate is at most 25 minutes; split
 - [x] **T64 — Add verified reservation rate details (25 min)**  
   **RF:** FR-07, FR-08. **Depends on:** T41, T42.  
   Hecho cuando: A verified reservation rate-details tool calls `getReservationsWithRateDetails`, returns only rate, meal-plan, payment-source, daily-rate, and balance facts needed for guest answers, routes booked-rate/payment/breakfast-inclusion questions to that tool, and mocked client/tool tests cover successful and malformed or missing responses.
+
+## 9. Request planning (split node) shared by both modes
+
+- [x] **T65 — Plan the message's requests with the LLM (25 min)**  
+  **RF:** FR-03, FR-04. **Depends on:** T20, T21.  
+  Hecho cuando: The graph entry point is a `split` node that makes one short grammar-constrained call (`plan_schema`, at most 6 items) returning the message's requests rewritten as self-contained questions with their type; the plan is kept in graph state; an invalid output or runtime error leaves an empty plan and the turn continues; no message content is logged (only the request types); fake-model tests cover a valid plan, an invalid plan, and the split call running first in both modes.
+
+- [x] **T66 — Resolve general hotel questions with the mode's knowledge source (25 min)**  
+  **RF:** FR-03, FR-05, FR-06. **Depends on:** T65.  
+  Hecho cuando: A `resolve` node runs one `search_hotel_document` per `hotel_information` request in RAG mode (request as query, counted in the invocation budget, four chunks per turn) and one knowledge call per request in fine-tuned mode (the question alone as user message); fine-tuned knowledge answers are appended to the final response when missing, and a plan with only general questions ends the turn with the joined answers; the policy lookup after `get_reservation_rate_details` ignores searches made before the rate tool; tests cover both modes.
+
+- [x] **T67 — Check the final answer against the plan (20 min)**  
+  **RF:** FR-03, FR-08. **Depends on:** T65, T66.  
+  Hecho cuando: The final-answer schema no longer carries a request list; coverage uses the plan (each type's required tools, `rate_policy` requiring a search after the rate tool), keyword matching between requests and document queries is removed, and the agent prompt lists the planned requests and, in fine-tuned mode, which ones are already answered. When a tool forced by a rejection fails, the rejected answer is returned (never one claiming an extra that was not added); the split prompt reserves reservation types for guests with an existing booking; tests cover a prospective guest whose room question was typed as `reservation_details`.
+
+- [x] **T68 — Evaluate combined messages fairly in both modes (20 min)**  
+  **RF:** FR-03, FR-06. **Depends on:** T66.  
+  Hecho cuando: `tests/evaluate_multi_intent.py` builds the tools for the configured mode, records the searches made by `resolve`, and in fine-tuned mode does not require `search_hotel_document` for general questions (only after the rate tool), so both modes are judged by the content of the answer; the 52 evaluation cases run in both modes and the results are recorded.

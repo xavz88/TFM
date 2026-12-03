@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import time
 import unittest
@@ -24,11 +25,20 @@ class ToolArgs(BaseModel):
     query: str
 
 
+def _is_split_schema(schema: dict[str, Any] | None) -> bool:
+    return bool(schema) and "anyOf" not in schema and "requests" in schema.get("properties", {})
+
+
 class FakeRunner:
-    def __init__(self, outputs: list[str]) -> None:
+    """Scripted model. The split call (FR-03) is answered with ``plan`` and recorded apart,
+    so ``outputs``, ``prompts`` and ``schemas`` only cover the agent's calls."""
+
+    def __init__(self, outputs: list[str], plan: list[tuple[str, str]] | None = None) -> None:
         self.outputs = outputs
+        self.plan = plan if plan is not None else [("Question", "other")]
         self.prompts: list[str] = []
         self.schemas: list[dict[str, Any] | None] = []
+        self.split_prompts: list[str] = []
 
     def complete(
         self,
@@ -37,6 +47,11 @@ class FakeRunner:
         json_mode: bool = False,
         schema: dict[str, Any] | None = None,
     ) -> str:
+        if _is_split_schema(schema):
+            self.split_prompts.append(prompt)
+            return json.dumps(
+                {"requests": [{"request": text, "type": kind} for text, kind in self.plan]}
+            )
         self.prompts.append(prompt)
         self.schemas.append(schema)
         return self.outputs.pop(0)
@@ -342,10 +357,245 @@ class AgentGraphTests(unittest.TestCase):
             "before arrival.",
         )
         final_alternative = runner.schemas[2]["anyOf"][-1]  # type: ignore[index]
-        # The free-form reasoning field ran away on multi-request messages; it is gone.
-        self.assertEqual(final_alternative["required"], ["requests", "final"])
+        # The free-form reasoning field ran away on multi-request messages; it is gone, and
+        # the request list moved to the split step's plan.
+        self.assertEqual(final_alternative["required"], ["final"])
         self.assertIn("never quotes the rate name", runner.prompts[2])
         self.assertIn("rate_policy field", runner.prompts[2])
+
+    # --- Split and resolve steps (FR-03, FR-05, FR-06) -------------------------------------
+
+    def test_split_runs_first_in_both_modes_with_a_grammar_of_request_types(self) -> None:
+        class Recording(FakeRunner):
+            def __init__(self, *args: Any, **kwargs: Any) -> None:
+                super().__init__(*args, **kwargs)
+                self.all_schemas: list[dict[str, Any] | None] = []
+
+            def complete(self, prompt: str, **kwargs: Any) -> str:
+                self.all_schemas.append(kwargs.get("schema"))
+                return super().complete(prompt, **kwargs)
+
+        for use_rag in (True, False):
+            with self.subTest(use_rag=use_rag):
+                runner = Recording(['{"final":"Hello! How can I help?"}'], plan=[("Hi", "other")])
+                self._invoke(runner, {}, use_rag=use_rag, user_input="Hi")
+
+                split_schema = runner.all_schemas[0]
+                assert split_schema is not None
+                items = split_schema["properties"]["requests"]["items"]
+                self.assertEqual(
+                    items["properties"]["type"]["enum"],
+                    [
+                        "hotel_information",
+                        "availability",
+                        "reservation_details",
+                        "rate_policy",
+                        "add_extra",
+                        "extras_catalog",
+                        "other",
+                    ],
+                )
+                self.assertEqual(split_schema["properties"]["requests"]["maxItems"], 6)
+                self.assertIn("Message:\nHi", runner.split_prompts[0])
+                self.assertIn("- [other] Hi", runner.prompts[0])
+
+    def test_invalid_split_continues_with_an_empty_plan(self) -> None:
+        class BrokenSplit(FakeRunner):
+            def complete(self, prompt: str, **kwargs: Any) -> str:
+                if _is_split_schema(kwargs.get("schema")):
+                    return "not json"
+                return super().complete(prompt, **kwargs)
+
+        runner = BrokenSplit(['{"final":"Answer"}'])
+        response = self._invoke(runner, {}, use_rag=False)
+
+        self.assertEqual(response, "Answer")
+        self.assertIn("Planned requests:\nNone", runner.prompts[0])
+
+    def test_finetuned_plan_of_general_questions_is_answered_by_the_knowledge_step(self) -> None:
+        runner = FakeRunner(
+            ["Breakfast is served from 09:00 to 11:00.", "Pets are allowed for a 25 EUR fee."],
+            plan=[
+                ("What time is breakfast served?", "hotel_information"),
+                ("Are pets allowed?", "hotel_information"),
+            ],
+        )
+        response = self._invoke(runner, {}, use_rag=False, user_input="Breakfast? Pets?")
+
+        # Each question alone, as in training; no agent call is needed.
+        self.assertEqual(runner.prompts, ["What time is breakfast served?", "Are pets allowed?"])
+        self.assertEqual(runner.schemas, [None, None])
+        self.assertEqual(
+            response,
+            "Breakfast is served from 09:00 to 11:00. Pets are allowed for a 25 EUR fee.",
+        )
+
+    def test_finetuned_knowledge_answers_are_appended_to_the_agent_answer(self) -> None:
+        calls: list[str] = []
+        runner = FakeRunner(
+            [
+                "Check-out is until 12:00.",
+                '{"tool":"get_reservation_details","arguments":{}}',
+                '{"final":"Your check-in is 2026-12-20."}',
+            ],
+            plan=[
+                ("What are my dates?", "reservation_details"),
+                ("What time is check-out?", "hotel_information"),
+            ],
+        )
+        response = self._invoke(
+            runner, self._two_request_tools(calls), use_rag=False, user_input="Dates? Check-out?"
+        )
+
+        self.assertEqual(calls, ["get_reservation_details"])
+        self.assertIn("- [hotel_information] What time is check-out? (answered separately)",
+                      runner.prompts[1])
+        self.assertEqual(response, "Your check-in is 2026-12-20. Check-out is until 12:00.")
+
+    def test_finetuned_knowledge_answer_that_is_a_tool_call_is_discarded(self) -> None:
+        runner = FakeRunner(
+            [
+                '{"tool":"get_reservation_rate_details","arguments":{}}',
+                '{"final":"Parking is free for all guests."}',
+            ],
+            plan=[("Is parking included?", "hotel_information")],
+        )
+        response = self._invoke(runner, {}, use_rag=False, user_input="Parking?")
+
+        # The discarded answer leaves the question to the agent, unmarked.
+        self.assertIn("- [hotel_information] Is parking included?\n", runner.prompts[1] + "\n")
+        self.assertNotIn("Is parking included? (answered separately)", runner.prompts[1])
+        self.assertEqual(response, "Parking is free for all guests.")
+
+    def test_resolve_search_before_the_rate_tool_does_not_count_as_the_policy_lookup(
+        self,
+    ) -> None:
+        calls: list[str] = []
+        runner = FakeRunner(
+            [
+                '{"tool":"get_reservation_rate_details","arguments":{}}',
+                '{"tool":"search_hotel_document","arguments":{"query":"breakfast inclusion"}}',
+                '{"final":"Breakfast is not included in your reservation."}',
+            ],
+            plan=[
+                ("Is breakfast included in my reservation?", "rate_policy"),
+                ("What time is breakfast served?", "hotel_information"),
+            ],
+        )
+        response = self._invoke(
+            runner,
+            self._rate_and_document_tools("Standard Double Room", calls),
+            user_input="Is breakfast included and when is it?",
+        )
+
+        self.assertEqual(
+            calls,
+            [
+                "search_hotel_document:What time is breakfast served?",
+                "get_reservation_rate_details",
+                "search_hotel_document:breakfast inclusion",
+            ],
+        )
+        # The earlier search answered the schedule, so the policy lookup is still forced.
+        self.assertEqual(runner.schemas[1]["anyOf"][0]["properties"]["tool"],  # type: ignore[index]
+                         {"const": "search_hotel_document"})
+        self.assertEqual(len(runner.schemas[1]["anyOf"]), 1)  # type: ignore[index]
+        self.assertEqual(response, "Breakfast is not included in your reservation.")
+
+    def test_final_answer_missing_a_planned_request_is_rejected(self) -> None:
+        calls: list[str] = []
+        runner = FakeRunner(
+            [
+                '{"tool":"get_reservation_details","arguments":{}}',
+                '{"final":"Your check-in is 2026-12-20."}',
+                '{"tool":"manage_reservation_extra","arguments":{"request":"red wine"}}',
+                '{"final":"Your check-in is 2026-12-20."}',
+            ],
+            plan=[("What are my dates?", "reservation_details"), ("Add a red wine", "add_extra")],
+        )
+        response = self._invoke(
+            runner, self._two_request_tools(calls), user_input="Dates? Add a red wine."
+        )
+
+        self.assertEqual(calls, ["get_reservation_details", "manage_reservation_extra:red wine"])
+        self.assertIn("'Add a red wine' (add_extra) needs manage_reservation_extra",
+                      runner.prompts[2])
+        self.assertIn("RED WINE", response)
+
+    def _unidentified_guest_tools(self, calls: list[str]) -> dict[str, StructuredTool]:
+        def get_reservation_details(
+            reservation_id: str | None = None, last_name: str | None = None
+        ) -> dict[str, str]:
+            calls.append("get_reservation_details")
+            raise ToolExecutionError("Please provide your reservation ID and last name.")
+
+        def check_room_availability(adults: int | None = None) -> dict[str, object]:
+            calls.append("check_room_availability")
+            return {"available": True, "options": []}
+
+        def manage_reservation_extra(request: str, quantity: int = 1) -> dict[str, object]:
+            calls.append("manage_reservation_extra")
+            raise ToolExecutionError("Please provide your reservation ID and last name.")
+
+        return {
+            name: StructuredTool.from_function(function, name=name, description=name)
+            for name, function in (
+                ("get_reservation_details", get_reservation_details),
+                ("check_room_availability", check_room_availability),
+                ("manage_reservation_extra", manage_reservation_extra),
+            )
+        }
+
+    def test_forced_tool_that_cannot_run_returns_the_rejected_answer(self) -> None:
+        # A prospective guest (no booking) whose room question was planned as
+        # reservation_details: the forced lookup fails, the written answer is kept.
+        calls: list[str] = []
+        answer = "The Standard room is quiet and rooms are available for your dates."
+        runner = FakeRunner(
+            [
+                '{"tool":"check_room_availability","arguments":{"adults":2}}',
+                '{"final":"' + answer + '"}',
+                '{"tool":"get_reservation_details","arguments":{}}',
+            ],
+            plan=[
+                ("Is the Standard room a good choice for us?", "reservation_details"),
+                ("Is there a room for 2 adults?", "availability"),
+            ],
+        )
+        response = self._invoke(
+            runner, self._unidentified_guest_tools(calls), user_input="Good room? Free?"
+        )
+
+        self.assertEqual(calls, ["check_room_availability", "get_reservation_details"])
+        self.assertEqual(response, answer)
+        self.assertEqual(runner.outputs, [])  # no retry of the failing tool
+
+    def test_rejected_answer_claiming_an_unadded_extra_is_never_returned(self) -> None:
+        calls: list[str] = []
+        runner = FakeRunner(
+            [
+                '{"final":"I have added a bottle of wine to your reservation."}',
+                '{"tool":"manage_reservation_extra","arguments":{"request":"wine"}}',
+                '{"tool":"manage_reservation_extra","arguments":{"request":"wine"}}',
+            ],
+            plan=[("Add a bottle of wine", "add_extra")],
+        )
+        response = self._invoke(
+            runner, self._unidentified_guest_tools(calls), user_input="Add a wine."
+        )
+
+        self.assertEqual(calls, ["manage_reservation_extra", "manage_reservation_extra"])
+        self.assertNotIn("added", response)
+        self.assertIn("Front desk", response)
+
+    def test_split_prompt_keeps_prospective_guests_out_of_reservation_types(self) -> None:
+        from hotel_assistant.core.prompts import SPLIT_PROMPT
+
+        text = SPLIT_PROMPT.invoke(
+            {"current_date": "today", "history": "[]", "user_input": "Hi"}
+        ).to_string()
+        self.assertIn("only when the guest already has a booking", text)
+        self.assertIn("A guest who is planning a stay has no booking yet", text)
 
     def _two_request_tools(self, calls: list[str]) -> dict[str, StructuredTool]:
         def get_reservation_details(
@@ -380,7 +630,8 @@ class AgentGraphTests(unittest.TestCase):
                 '{"requests":[{"request":"dates","type":"reservation_details"},'
                 '{"request":"add wine","type":"add_extra"}],'
                 '"final":"Check-in is 2026-12-20 and I\'ve added RED WINE to your reservation."}',
-            ]
+            ],
+            plan=[("dates", "reservation_details"), ("add wine", "add_extra")],
         )
 
         response = self._invoke(
@@ -411,7 +662,7 @@ class AgentGraphTests(unittest.TestCase):
         self.assertEqual(calls, ["get_reservation_details", "manage_reservation_extra:red wine"])
         self.assertIn("unperformed extra", runner.prompts[2])
 
-    def test_hotel_question_needs_the_document_even_if_another_tool_ran(self) -> None:
+    def test_rag_resolve_searches_each_planned_hotel_question_before_the_agent(self) -> None:
         searches: list[str] = []
 
         def check_room_availability(adults: int | None = None) -> dict[str, object]:
@@ -429,24 +680,22 @@ class AgentGraphTests(unittest.TestCase):
                 search_hotel_document, name="search_hotel_document", description="Document."
             ),
         }
-        both = (
-            '{"requests":[{"request":"room","type":"availability"},'
-            '{"request":"parking","type":"hotel_information"}],'
-        )
         runner = FakeRunner(
             [
                 '{"tool":"check_room_availability","arguments":{"adults":2}}',
-                both + '"final":"Rooms are free and parking is free."}',
-                '{"tool":"search_hotel_document","arguments":{"query":"parking"}}',
-                both + '"final":"Rooms are free and parking is included."}',
-            ]
+                '{"final":"Rooms are free and parking is included."}',
+            ],
+            plan=[("Is there a room?", "availability"), ("Is parking included?", "hotel_information")],
         )
 
         response = self._invoke(runner, tools, user_input="A room? Is parking included?")
 
-        self.assertEqual(searches, ["parking"])
+        # The graph searched the planned question itself, before the agent's first decision.
+        self.assertEqual(searches, ["Is parking included?"])
+        self.assertIn("Parking is included in all reservations.", runner.prompts[0])
+        self.assertIn("- [hotel_information] Is parking included?", runner.prompts[0])
+        self.assertIn("- [availability] Is there a room?", runner.prompts[0])
         self.assertEqual(response, "Rooms are free and parking is included.")
-        self.assertIn("needs search_hotel_document", runner.prompts[2])
 
     def test_unavailable_answer_triggers_a_specific_document_search(self) -> None:
         searches: list[str] = []
@@ -773,21 +1022,8 @@ class AgentGraphTests(unittest.TestCase):
             },
         )
         final_alternative = first_schema["anyOf"][-1]
-        self.assertEqual(final_alternative["required"], ["requests", "final"])
-        self.assertEqual(
-            final_alternative["properties"]["requests"]["items"]["properties"]["type"],
-            {
-                "enum": [
-                    "hotel_information",
-                    "availability",
-                    "reservation_details",
-                    "rate_policy",
-                    "add_extra",
-                    "extras_catalog",
-                    "other",
-                ]
-            },
-        )
+        self.assertEqual(final_alternative["required"], ["final"])
+        self.assertNotIn("requests", final_alternative["properties"])
         self.assertIn("OUTPUT FORMAT", runner.prompts[0])
         self.assertIn('"tool":"<exact name of one available tool>"', runner.prompts[0])
 
