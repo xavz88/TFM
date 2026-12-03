@@ -1,0 +1,58 @@
+{
+  "variables": {
+    "nombreCliente": "Tschampa",
+    "idReserva": 3301413412637 
+  },
+  "cases": [
+    {
+      "id": "reservation_details",
+      "sender_phone": null,
+      "turns": [
+        {
+          "question": "My surname is {nombreCliente} and my reservation is {idReserva}. What are the check-in and check-out dates?",
+          "expected_answer": "23/11/2026-24/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "reservation_room",
+      "sender_phone": null,
+      "turns": [
+        {
+          "question": "My surname is {nombreCliente} and my reservation is {idReserva}. What room type have I booked?",
+          "expected_answer": null
+        }
+      ]
+    },
+    {
+      "id": "reservation_status",
+      "sender_phone": null,
+      "turns": [
+        {
+          "question": "My surname is {nombreCliente} and my reservation is {idReserva}. What is the status of my booking?",
+          "expected_answer": null
+        }
+      ]
+    },
+    {
+      "id": "reservation_guests",
+      "sender_phone": null,
+      "turns": [
+        {
+          "question": "My surname is {nombreCliente} and my reservation is {idReserva}. How many adults and children are on the booking?",
+          "expected_answer": null
+        }
+      ]
+    },
+    {
+      "id": "reservation_balance",
+      "sender_phone": null,
+      "turns": [
+        {
+          "question": "My surname is {nombreCliente} and my reservation is {idReserva}. What is the total amount and outstanding balance?",
+          "expected_answer": null
+        }
+      ]
+    }
+  ]
+}

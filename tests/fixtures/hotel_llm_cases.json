@@ -1,0 +1,50 @@
+[
+  {
+    "id": "breakfast",
+    "question": "What time is breakfast served?",
+    "expected_answer": "Breakfast is served from 09:00 to 11:00.",
+    "source_excerpt": "Breakfast is served from 09:00 to 11:00."
+  },
+  {
+    "id": "checkin_checkout",
+    "question": "What are the check-in and check-out times?",
+    "expected_answer": "Check-in is from 14:00 and check-out is until 12:00.",
+    "source_excerpt": "Check-in is from 14:00 (2:00 PM). Check-out is until 12:00 (12:00 PM)."
+  },
+  {
+    "id": "pets",
+    "question": "Are pets allowed and how much is the fee?",
+    "expected_answer": "Pets are allowed with a one-time cleaning fee of €25 per room.",
+    "source_excerpt": "Pets are allowed. A one-time charge of €25 will apply as an extra cleaning fee per room."
+  },
+  {
+    "id": "parking",
+    "question": "Is parking included in my booking, and do I need to reserve it?",
+    "expected_answer": "Parking is included in all reservations and does not need to be reserved.",
+    "source_excerpt": "The hotel has parking for all our guests, is included in all the reservations and is not necessary to book."
+  },
+  {
+    "id": "late_arrival",
+    "question": "How do I check in after the staff have left?",
+    "expected_answer": "Use the self check-in tablet at reception; assistance is available 24 hours via WhatsApp or phone.",
+    "source_excerpt": "Self Check-in is available after staff departure (after 14:00 or 15:00) using a tablet at reception."
+  },
+  {
+    "id": "meals",
+    "question": "Do you serve lunch or dinner at the hotel?",
+    "expected_answer": "No. The hotel only serves breakfast; it does not serve lunch or dinner.",
+    "source_excerpt": "Only breakfast service is provided. No lunch or dinner is served."
+  },
+  {
+    "id": "rooms",
+    "question": "How many rooms and room categories does the hotel have?",
+    "expected_answer": "The hotel has 9 rooms in 4 categories.",
+    "source_excerpt": "Hotel Sa Vall has 4 room categories and 9 total rooms."
+  },
+  {
+    "id": "early_checkout",
+    "question": "If I check out very early, where should I leave my key?",
+    "expected_answer": "Leave the key on the reception desk.",
+    "source_excerpt": "If checking out very early, guests should leave the key on the reception desk."
+  }
+]

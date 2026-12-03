@@ -1,0 +1,25 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+data/
+models/
+
+
+# Fine-tuning notebook (local ROCm)
+.venv-rocm/
+deepseek-hotel-lora/
+deepseek-hotel-merged/
+qwen3.5-hotel-lora/
+qwen3.5-hotel-merged/
+finetuned-qwen3.5/
+finetuned/
+llama.cpp/
+
+# Local installers
+*.exe

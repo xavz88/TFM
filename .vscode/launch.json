@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Hotel Assistant + ngrok",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "hotel_assistant.cli",
+            "args": ["serve"],
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "preLaunchTask": "Start ngrok"
+        }
+    ]
+}

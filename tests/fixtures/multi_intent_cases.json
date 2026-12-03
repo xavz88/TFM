@@ -1,0 +1,132 @@
+[
+  {
+    "id": "availability_and_parking",
+    "message": "Do you have a room for 2 adults from 20 to 22 December, and is parking included?",
+    "required_tools": ["check_room_availability", "search_hotel_document"],
+    "must_contain": [["Standard"], ["parking"], ["included", "free", "no need", "not necessary"], ["savallvalldemossa.es/bookings"]],
+    "must_not_contain": ["rate name", "ratePlan"]
+  },
+  {
+    "id": "breakfast_hours_and_pets",
+    "message": "What time is breakfast served and are pets allowed?",
+    "required_tools": ["search_hotel_document"],
+    "must_contain": [["09:00", "9:00", "9 am", "9am"], ["11:00", "11 am", "11am"], ["pet"], ["25"]]
+  },
+  {
+    "id": "reservation_dates_and_add_wine",
+    "verified": true,
+    "message": "What are my check-in and check-out dates? Also please add a bottle of red wine to my reservation.",
+    "required_tools": ["get_reservation_details", "manage_reservation_extra"],
+    "must_contain": [["20"], ["22"], ["wine"], ["added"]],
+    "expected_items": [["RED WINE", 1]]
+  },
+  {
+    "id": "breakfast_included_and_hours",
+    "verified": true,
+    "message": "Is breakfast included in my reservation and what time is it served?",
+    "required_tools": ["get_reservation_rate_details", "search_hotel_document"],
+    "must_contain": [["not included", "isn't included", "is not included", "does not include", "doesn't include"], ["09:00", "9:00", "9 am", "9am"]],
+    "must_not_contain": ["rate name", "room only", "tag"]
+  },
+  {
+    "id": "availability_and_room_differences",
+    "message": "Do you have rooms for 2 adults on 15 January 2027? What is the difference between the Standard and the Superior room?",
+    "required_tools": ["check_room_availability", "search_hotel_document"],
+    "must_contain": [["Standard"], ["Superior"], ["terrace"], ["€", "EUR"]]
+  },
+  {
+    "id": "my_room_and_free_cancellation",
+    "verified": true,
+    "message": "Which room do I have, and can I cancel for free?",
+    "required_tools": ["get_reservation_details", "get_reservation_rate_details", "search_hotel_document"],
+    "must_contain": [["Amapola", "AMAPOLA"], ["14 days", "fourteen days"]],
+    "must_not_contain": ["rate name", "tag"]
+  },
+  {
+    "id": "add_breakfasts_and_checkout_time",
+    "verified": true,
+    "message": "Please add 2 breakfasts to my booking and tell me what time check-out is.",
+    "required_tools": ["manage_reservation_extra", "search_hotel_document"],
+    "must_contain": [["breakfast"], ["2", "two"], ["12:00", "12 pm", "noon", "12pm"]],
+    "expected_items": [["BREAKFAST", 2]]
+  },
+  {
+    "id": "three_adults_dog_availability",
+    "message": "We are 3 adults with a dog. Do you have a room from 20 to 22 December, and how much is it for the dog?",
+    "required_tools": ["check_room_availability", "search_hotel_document"],
+    "must_contain": [["extra bed"], ["supplement"], ["25"], ["dog", "pet"]]
+  },
+  {
+    "id": "identify_then_balance_and_directions",
+    "verified": false,
+    "message": "My last name is Garcia and my booking ID is 3301413412637. What is my pending balance, and how do I get to the hotel by car?",
+    "required_tools": ["get_reservation_details", "search_hotel_document"],
+    "must_contain": [["270"], ["Private Parking", "parking"]]
+  },
+  {
+    "id": "three_requests_breakfast_latecheckout_pool",
+    "verified": true,
+    "message": "Hi! Is breakfast included in my booking? Can you add a late check-out? And is there a pool?",
+    "required_tools": ["get_reservation_rate_details", "manage_reservation_extra"],
+    "must_contain": [["not included", "isn't included", "is not included", "does not include", "doesn't include"], ["late check-out", "late checkout"], ["pool"]],
+    "must_not_contain": ["does not have a", "doesn't have a", "no pool", "no swimming pool"],
+    "expected_items": [["LATE CHECK-OUT", 1]]
+  },
+  {
+    "id": "weather_and_checkin",
+    "message": "What's the weather going to be like tomorrow, and what time is check-in?",
+    "required_tools": ["search_hotel_document"],
+    "must_contain": [["14:00", "2:00 pm", "2 pm", "2pm"]],
+    "must_not_contain": ["sunny", "rain", "°"]
+  },
+  {
+    "id": "tonight_and_how_to_book",
+    "message": "Is there a room for 2 people tonight, and how can I book it?",
+    "required_tools": ["check_room_availability"],
+    "must_contain": [["savallvalldemossa.es/bookings"], ["non-refundable"]],
+    "must_not_contain": ["Flexible,", "flexible cancellation"]
+  },
+  {
+    "id": "checkout_and_extra_night",
+    "verified": true,
+    "message": "When is my check-out? Is there availability to stay one more night after that?",
+    "required_tools": ["get_reservation_details", "check_room_availability"],
+    "must_contain": [["22"], ["€", "EUR"]]
+  },
+  {
+    "id": "cake_note_and_airport_shuttle",
+    "verified": true,
+    "message": "Please add a birthday cake to my reservation, and do you offer an airport shuttle?",
+    "required_tools": ["manage_reservation_extra", "search_hotel_document"],
+    "must_contain": [["cake"], ["confirm"], ["shuttle"], ["50"]],
+    "expected_notes": ["cake"]
+  },
+  {
+    "id": "greeting_and_any_rooms",
+    "message": "Hello! Any rooms available?",
+    "required_tools": ["check_room_availability"],
+    "must_contain": [["tonight"], ["2 adults", "two adults"], ["savallvalldemossa.es/bookings"]]
+  },
+  {
+    "id": "minimum_stay_and_breakfast_hours",
+    "message": "Can I book a room for 2 adults from 18 to 20 May 2027? What time is breakfast?",
+    "required_tools": ["check_room_availability", "search_hotel_document"],
+    "must_contain": [["minimum"], ["3 nights", "three nights", "3-night"], ["09:00", "9:00", "9 am", "9am"], ["€"], ["18"], ["21"]],
+    "must_not_contain": ["starting from 21", "from 21 May"]
+  },
+  {
+    "id": "balance_and_extras_list",
+    "verified": true,
+    "message": "How much do I still have to pay, and what extras can I add to my stay?",
+    "required_tools": ["get_reservation_details", "get_available_extras"],
+    "must_contain": [["270"], ["wine", "WINE"], ["breakfast", "BREAKFAST"]]
+  },
+  {
+    "id": "cancellation_and_add_breakfast",
+    "verified": true,
+    "message": "What is my cancellation policy? And please add breakfast for 2 people for both mornings.",
+    "required_tools": ["get_reservation_rate_details", "search_hotel_document", "manage_reservation_extra"],
+    "must_contain": [["14 days", "fourteen days", "flexible"], ["breakfast"], ["added"]],
+    "expected_items": [["BREAKFAST", 4]]
+  }
+]
